@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper and its Lean proof."
+title: "A four-component proof for stars, matchings and the pendant triangle"
+version: "1.0.0"
+type: software
+license: Apache-2.0
+authors:
+  - family-names: Zuo
+    given-names: Bowen
+    affiliation: East China University of Science and Technology
+    email: blackwhitez246@gmail.com
+  - family-names: Luo
+    given-names: Xiaojuan
+    affiliation: East China University of Science and Technology
+    email: luoxj@ecust.edu.cn
+contact:
+  - family-names: Luo
+    given-names: Xiaojuan
+    email: luoxj@ecust.edu.cn

@@ -1,0 +1,1309 @@
+Proof37.no_perfect_pad.{u_1, u_2} {V : Type u_1} [Finite.{u_1 + 1} V] {G : SimpleGraph.{u_1} V} {m : Nat} {D : Type u_2}
+  [Finite.{u_2 + 1} D] (h : Not (@Proof37.Matching.{u_1} V G m))
+  (hs :
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+        (Nat.card.{u_2} D))
+      (Nat.card.{u_1} V))
+  (M : @SimpleGraph.Subgraph.{max u_1 u_2} (Sum.{u_1, u_2} V D) (@Proof37.pad.{u_1, u_2} V G D)) :
+  Not (@SimpleGraph.Subgraph.IsPerfectMatching.{max u_1 u_2} (Sum.{u_1, u_2} V D) (@Proof37.pad.{u_1, u_2} V G D) M)
+'Proof37.no_perfect_pad' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.witness_large.{u_1} {V : Type u_1} [Finite.{u_1 + 1} V] {G : SimpleGraph.{u_1} V} {m : Nat}
+  (h : Not (@Proof37.Matching.{u_1} V G m))
+  (hs :
+    @LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+      (Nat.card.{u_1} V)) :
+  @Exists.{u_1 + 1} (Set.{u_1} V) fun (U : Set.{u_1} V) =>
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (Nat.card.{u_1} V) (@Set.ncard.{u_1} V U))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Proof37.oddCount.{u_1} V G U)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+'Proof37.witness_large' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.witness_small.{u_1} {V : Type u_1} [Finite.{u_1 + 1} V] {m : Nat} (G : SimpleGraph.{u_1} V)
+  (hs :
+    @LT.lt.{0} Nat instLTNat (Nat.card.{u_1} V)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)) :
+  @Exists.{u_1 + 1} (Set.{u_1} V) fun (U : Set.{u_1} V) =>
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (Nat.card.{u_1} V) (@Set.ncard.{u_1} V U))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Proof37.oddCount.{u_1} V G U)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+'Proof37.witness_small' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.witness.{u_1} {V : Type u_1} [Finite.{u_1 + 1} V] {G : SimpleGraph.{u_1} V} {m : Nat}
+  (h : Not (@Proof37.Matching.{u_1} V G m)) :
+  @Exists.{u_1 + 1} (Set.{u_1} V) fun (U : Set.{u_1} V) =>
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (Nat.card.{u_1} V) (@Set.ncard.{u_1} V U))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Proof37.oddCount.{u_1} V G U)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+'Proof37.witness' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.zero_matching.{u_1} {V : Type u_1} (G : SimpleGraph.{u_1} V) :
+  @Proof37.Matching.{u_1} V G (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+'Proof37.zero_matching' does not depend on any axioms
+Proof37.greatest_matching.{u_1} {V : Type u_1} [Finite.{u_1 + 1} V] (G : SimpleGraph.{u_1} V) :
+  @Exists.{1} Nat fun (ν : Nat) =>
+    @IsGreatest.{0} Nat instLENat (@Set.ofPred.{0} Nat fun (r : Nat) => @Proof37.Matching.{u_1} V G r) ν
+'Proof37.greatest_matching' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.tutte_berge.{u_1} {V : Type u_1} [Finite.{u_1 + 1} V] (G : SimpleGraph.{u_1} V) :
+  @Exists.{1} Nat fun (ν : Nat) =>
+    And (@IsGreatest.{0} Nat instLENat (@Set.ofPred.{0} Nat fun (r : Nat) => @Proof37.Matching.{u_1} V G r) ν)
+      (And
+        (@Exists.{u_1 + 1} (Set.{u_1} V) fun (U : Set.{u_1} V) =>
+          @Eq.{1} Nat
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Proof37.oddCount.{u_1} V G U)
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ν))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (Nat.card.{u_1} V) (@Set.ncard.{u_1} V U)))
+        (∀ (U : Set.{u_1} V),
+          @LE.le.{0} Nat instLENat
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Proof37.oddCount.{u_1} V G U)
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ν))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (Nat.card.{u_1} V)
+              (@Set.ncard.{u_1} V U))))
+'Proof37.tutte_berge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Painting.reds.{u_1} {V : Type u_1} (P : Proof37.Painting.{u_1} V) (x : V) : Set.{u_1} V
+'Proof37.Painting.reds' does not depend on any axioms
+Proof37.Painting.red_bound.{u_1} {V : Type u_1} {t : Nat} {P : Proof37.Painting.{u_1} V} [Finite.{u_1 + 1} V]
+  (h : Not (@Proof37.Painting.Star.{u_1} V P t)) (x : V) :
+  @LT.lt.{0} Nat instLTNat (@Set.ncard.{u_1} V (@Proof37.Painting.reds.{u_1} V P x)) t
+'Proof37.Painting.red_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Painting.cross_blue.{u_1} {V : Type u_1} {P : Proof37.Painting.{u_1} V}
+  {a : @SimpleGraph.ConnectedComponent.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green)} {x y : V}
+  (hx :
+    @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+      (@SimpleGraph.ConnectedComponent.supp.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green) a) x)
+  (hy :
+    Not
+      (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+        (@SimpleGraph.ConnectedComponent.supp.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green) a) y))
+  (hr :
+    Not
+      (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) (@Proof37.Painting.reds.{u_1} V P x)
+        y)) :
+  @SimpleGraph.Adj.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.blue) x y
+'Proof37.Painting.cross_blue' depends on axioms: [propext, Quot.sound.{u}]
+Proof37.Painting.finish_paw.{u_1} {V : Type u_1} {t : Nat} {P : Proof37.Painting.{u_1} V} [Finite.{u_1 + 1} V]
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+  (h : Not (@Proof37.Painting.Star.{u_1} V P t))
+  {a b : @SimpleGraph.ConnectedComponent.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green)} {x y : V}
+  (hx :
+    @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+      (@SimpleGraph.ConnectedComponent.supp.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green) a) x)
+  (hy :
+    @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+      (@SimpleGraph.ConnectedComponent.supp.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green) b) y)
+  (he : @SimpleGraph.Adj.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.blue) x y)
+  (hT :
+    @LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@Set.ncard.{u_1} V (@Proof37.outside.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green) a b))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) :
+  @Proof37.Painting.Paw.{u_1} V P
+'Proof37.Painting.finish_paw' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Painting.structural.{u_1} {V : Type u_1} {t : Nat} {P : Proof37.Painting.{u_1} V} [Finite.{u_1 + 1} V]
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+  (h : Not (@Proof37.Painting.Star.{u_1} V P t))
+  (hk :
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) t
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (Nat.card.{u_1}
+        (@SimpleGraph.ConnectedComponent.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green))))
+  (hn :
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (Nat.card.{u_1} V)
+        (Nat.card.{u_1}
+          (@SimpleGraph.ConnectedComponent.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green))))) :
+  @Proof37.Painting.Paw.{u_1} V P
+'Proof37.Painting.structural' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Painting.pull.{u_1, u_2} {V : Type u_1} {W : Type u_2} (P : Proof37.Painting.{u_1} V) (f : W → V) :
+  Proof37.Painting.{u_2} W
+'Proof37.Painting.pull' does not depend on any axioms
+Proof37.Painting.lift_adj.{u_1, u_2} {V : Type u_1} {W : Type u_2} {P : Proof37.Painting.{u_1} V} {f : W → V}
+  (hf : @Function.Injective.{u_2 + 1, u_1 + 1} W V f) {c : Proof37.Colour} {x y : W}
+  (h : @SimpleGraph.Adj.{u_2} W (@Proof37.Painting.graph.{u_2} W (@Proof37.Painting.pull.{u_1, u_2} V W P f) c) x y) :
+  @SimpleGraph.Adj.{u_1} V (@Proof37.Painting.graph.{u_1} V P c) (f x) (f y)
+'Proof37.Painting.lift_adj' does not depend on any axioms
+Proof37.Painting.lift_star.{u_1, u_2} {V : Type u_1} {W : Type u_2} {t : Nat} {P : Proof37.Painting.{u_1} V} {f : W → V}
+  (hf : @Function.Injective.{u_2 + 1, u_1 + 1} W V f)
+  (h : @Proof37.Painting.Star.{u_2} W (@Proof37.Painting.pull.{u_1, u_2} V W P f) t) :
+  @Proof37.Painting.Star.{u_1} V P t
+'Proof37.Painting.lift_star' does not depend on any axioms
+Proof37.Painting.lift_paw.{u_1, u_2} {V : Type u_1} {W : Type u_2} {P : Proof37.Painting.{u_1} V} {f : W → V}
+  (hf : @Function.Injective.{u_2 + 1, u_1 + 1} W V f)
+  (h : @Proof37.Painting.Paw.{u_2} W (@Proof37.Painting.pull.{u_1, u_2} V W P f)) : @Proof37.Painting.Paw.{u_1} V P
+'Proof37.Painting.lift_paw' does not depend on any axioms
+Proof37.Painting.lift_match.{u_1, u_2} {V : Type u_1} {W : Type u_2} {m : Nat} {P : Proof37.Painting.{u_1} V}
+  {f : W → V} (hf : @Function.Injective.{u_2 + 1, u_1 + 1} W V f)
+  (h :
+    @Proof37.Matching.{u_2} W
+      (@Proof37.Painting.graph.{u_2} W (@Proof37.Painting.pull.{u_1, u_2} V W P f) Proof37.Colour.green) m) :
+  @Proof37.Matching.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green) m
+'Proof37.Painting.lift_match' does not depend on any axioms
+Proof37.Painting.lift_hit.{u_1, u_2} {V : Type u_1} {W : Type u_2} {t m : Nat} {P : Proof37.Painting.{u_1} V}
+  {f : W → V} (hf : @Function.Injective.{u_2 + 1, u_1 + 1} W V f)
+  (h : @Proof37.Painting.Hit.{u_2} W (@Proof37.Painting.pull.{u_1, u_2} V W P f) t m) :
+  @Proof37.Painting.Hit.{u_1} V P t m
+'Proof37.Painting.lift_hit' does not depend on any axioms
+Proof37.Painting.rest_graph.{u_1} {V : Type u_1} (P : Proof37.Painting.{u_1} V) (c : Proof37.Colour) (U : Set.{u_1} V) :
+  @Eq.{u_1 + 1}
+    (SimpleGraph.{u_1}
+      (@Subtype.{u_1 + 1} V fun (x : V) =>
+        @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+          (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) U) x))
+    (@Proof37.Painting.graph.{u_1}
+      (@Subtype.{u_1 + 1} V fun (x : V) =>
+        @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+          (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) U) x)
+      (@Proof37.Painting.pull.{u_1, u_1} V
+        (@Subtype.{u_1 + 1} V fun (x : V) =>
+          @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+            (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) U) x)
+        P
+        (@Subtype.val.{u_1 + 1} V fun (x : V) =>
+          @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+            (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) U) x))
+      c)
+    (@Proof37.Rest.{u_1} V (@Proof37.Painting.graph.{u_1} V P c) U)
+'Proof37.Painting.rest_graph' depends on axioms: [propext, Quot.sound.{u}]
+Proof37.Painting.truncate.{u_1} {V : Type u_1} {m : Nat} {G : SimpleGraph.{u_1} V} {r : Nat}
+  (h : @Proof37.Matching.{u_1} V G r) (hle : @LE.le.{0} Nat instLENat m r) : @Proof37.Matching.{u_1} V G m
+'Proof37.Painting.truncate' does not depend on any axioms
+Proof37.Painting.same_witness.{u_1} {V : Type u_1} {m : Nat} {P : Proof37.Painting.{u_1} V} [Finite.{u_1 + 1} V]
+  (h : Not (@Proof37.Matching.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green) m)) :
+  @Exists.{u_1 + 1} (Set.{u_1} V) fun (U : Set.{u_1} V) =>
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (Nat.card.{u_1} V) (@Set.ncard.{u_1} V U))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@Proof37.oddCount.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green) U)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+'Proof37.Painting.same_witness' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Painting.upper.{u_1} {V : Type u_1} {t m : Nat} [Finite.{u_1 + 1} V] (P : Proof37.Painting.{u_1} V)
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+  (hN : @LE.le.{0} Nat instLENat (Proof37.bound t m) (Nat.card.{u_1} V)) : @Proof37.Painting.Hit.{u_1} V P t m
+'Proof37.Painting.upper' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.count_by_labels.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Finite.{u_2 + 1} I]
+  (G : SimpleGraph.{u_1} V) (label : V → I)
+  (h : ∀ (x y : V), @Eq.{u_2 + 1} I (label x) (label y) → Or (@Eq.{u_1 + 1} V x y) (@SimpleGraph.Adj.{u_1} V G x y)) :
+  @LE.le.{0} Nat instLENat (Nat.card.{u_1} (@SimpleGraph.ConnectedComponent.{u_1} V G)) (Nat.card.{u_2} I)
+'Proof37.Calibration.count_by_labels' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.labelA (t m : Nat) : Proof37.First t m → Sum.{0, 0} (Fin t) Unit
+'Proof37.Calibration.labelA' does not depend on any axioms
+Proof37.Calibration.GA (t m : Nat) : SimpleGraph.{0} (Proof37.First t m)
+'Proof37.Calibration.GA' depends on axioms: [propext]
+Proof37.Calibration.GB (t m : Nat) : SimpleGraph.{0} (Proof37.Second t m)
+'Proof37.Calibration.GB' depends on axioms: [propext]
+Proof37.Calibration.same_label {t m : Nat} (x y : Proof37.First t m)
+  (h : @Eq.{1} (Sum.{0, 0} (Fin t) Unit) (Proof37.Calibration.labelA t m x) (Proof37.Calibration.labelA t m y)) :
+  Or (@Eq.{1} (Proof37.First t m) x y) (@SimpleGraph.Adj.{0} (Proof37.First t m) (Proof37.Calibration.GA t m) x y)
+'Proof37.Calibration.same_label' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.first_count {t m : Nat} (U : Set.{0} (Proof37.First t m)) :
+  @LE.le.{0} Nat instLENat
+    (Nat.card.{0}
+      (@SimpleGraph.ConnectedComponent.{0}
+        (@Set.Elem.{0} (Proof37.First t m)
+          (@Compl.compl.{0} (Set.{0} (Proof37.First t m)) (@Set.instCompl.{0} (Proof37.First t m)) U))
+        (@Proof37.Rest.{0} (Proof37.First t m) (Proof37.Calibration.GA t m) U)))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) t
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+'Proof37.Calibration.first_count' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.first_calibration {m : Nat} (t : Nat)
+  (hm : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m) :
+  And
+    (@IsGreatest.{0} Nat instLENat
+      (@Set.ofPred.{0} Nat fun (r : Nat) => @Proof37.Matching.{0} (Proof37.First t m) (Proof37.Calibration.GA t m) r)
+      (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (And
+      (@Eq.{1} Nat
+        (@Proof37.oddCount.{0} (Proof37.First t m) (Proof37.Calibration.GA t m)
+          (@EmptyCollection.emptyCollection.{0} (Set.{0} (Proof37.First t m))
+            (@Set.instEmptyCollection.{0} (Proof37.First t m))))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) t
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (And
+        (@Eq.{1} Nat
+          (Nat.card.{0}
+            (@SimpleGraph.ConnectedComponent.{0}
+              (@Set.Elem.{0} (Proof37.First t m)
+                (@Compl.compl.{0} (Set.{0} (Proof37.First t m)) (@Set.instCompl.{0} (Proof37.First t m))
+                  (@EmptyCollection.emptyCollection.{0} (Set.{0} (Proof37.First t m))
+                    (@Set.instEmptyCollection.{0} (Proof37.First t m)))))
+              (@Proof37.Rest.{0} (Proof37.First t m) (Proof37.Calibration.GA t m)
+                (@EmptyCollection.emptyCollection.{0} (Set.{0} (Proof37.First t m))
+                  (@Set.instEmptyCollection.{0} (Proof37.First t m))))))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) t
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@Eq.{1} Nat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@Proof37.oddCount.{0} (Proof37.First t m) (Proof37.Calibration.GA t m)
+              (@EmptyCollection.emptyCollection.{0} (Set.{0} (Proof37.First t m))
+                (@Set.instEmptyCollection.{0} (Proof37.First t m))))
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+          (Nat.card.{0} (Proof37.First t m)))))
+'Proof37.Calibration.first_calibration' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.components_le.{u_1} {V : Type u_1} [Finite.{u_1 + 1} V] (G : SimpleGraph.{u_1} V) :
+  @LE.le.{0} Nat instLENat (Nat.card.{u_1} (@SimpleGraph.ConnectedComponent.{u_1} V G)) (Nat.card.{u_1} V)
+'Proof37.Calibration.components_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.odd_le.{u_1} {V : Type u_1} [Finite.{u_1 + 1} V] (G : SimpleGraph.{u_1} V) :
+  @LE.le.{0} Nat instLENat
+    (@Set.ncard.{u_1} (@SimpleGraph.ConnectedComponent.{u_1} V G) (@SimpleGraph.oddComponents.{u_1} V G))
+    (Nat.card.{u_1} V)
+'Proof37.Calibration.odd_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.singleton_support.{u_1} {V : Type u_1} (x : V) :
+  @Eq.{u_1 + 1} (Set.{u_1} V)
+    (@SimpleGraph.ConnectedComponent.supp.{u_1} V
+      (@Bot.bot.{u_1} (SimpleGraph.{u_1} V)
+        (@BooleanAlgebra.toBot.{u_1} (SimpleGraph.{u_1} V)
+          (@CompleteBooleanAlgebra.toBooleanAlgebra.{u_1} (SimpleGraph.{u_1} V)
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{u_1} (SimpleGraph.{u_1} V)
+              (@SimpleGraph.completeAtomicBooleanAlgebra.{u_1} V)))))
+      (@SimpleGraph.connectedComponentMk.{u_1} V
+        (@Bot.bot.{u_1} (SimpleGraph.{u_1} V)
+          (@BooleanAlgebra.toBot.{u_1} (SimpleGraph.{u_1} V)
+            (@CompleteBooleanAlgebra.toBooleanAlgebra.{u_1} (SimpleGraph.{u_1} V)
+              (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{u_1} (SimpleGraph.{u_1} V)
+                (@SimpleGraph.completeAtomicBooleanAlgebra.{u_1} V)))))
+        x))
+    (@Singleton.singleton.{u_1, u_1} V (Set.{u_1} V) (@Set.instSingletonSet.{u_1} V) x)
+'Proof37.Calibration.singleton_support' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.bottom_odd.{u_1} {V : Type u_1} [Finite.{u_1 + 1} V] :
+  @Eq.{1} Nat
+    (@Set.ncard.{u_1}
+      (@SimpleGraph.ConnectedComponent.{u_1} V
+        (@Bot.bot.{u_1} (SimpleGraph.{u_1} V)
+          (@BooleanAlgebra.toBot.{u_1} (SimpleGraph.{u_1} V)
+            (@CompleteBooleanAlgebra.toBooleanAlgebra.{u_1} (SimpleGraph.{u_1} V)
+              (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{u_1} (SimpleGraph.{u_1} V)
+                (@SimpleGraph.completeAtomicBooleanAlgebra.{u_1} V))))))
+      (@SimpleGraph.oddComponents.{u_1} V
+        (@Bot.bot.{u_1} (SimpleGraph.{u_1} V)
+          (@BooleanAlgebra.toBot.{u_1} (SimpleGraph.{u_1} V)
+            (@CompleteBooleanAlgebra.toBooleanAlgebra.{u_1} (SimpleGraph.{u_1} V)
+              (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{u_1} (SimpleGraph.{u_1} V)
+                (@SimpleGraph.completeAtomicBooleanAlgebra.{u_1} V)))))))
+    (Nat.card.{u_1} V)
+'Proof37.Calibration.bottom_odd' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.extras (t m : Nat) : Set.{0} (Proof37.Second t m)
+'Proof37.Calibration.extras' does not depend on any axioms
+Proof37.Calibration.extras_card (t m : Nat) :
+  @Eq.{1} Nat (@Set.ncard.{0} (Proof37.Second t m) (Proof37.Calibration.extras t m))
+    (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) m
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+'Proof37.Calibration.extras_card' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.touch {t m : Nat} {x y : Proof37.Second t m}
+  (h : @SimpleGraph.Adj.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m) x y) :
+  Or
+    (@Membership.mem.{0, 0} (Proof37.Second t m) (Set.{0} (Proof37.Second t m))
+      (@Set.instMembership.{0} (Proof37.Second t m)) (Proof37.Calibration.extras t m) x)
+    (@Membership.mem.{0, 0} (Proof37.Second t m) (Set.{0} (Proof37.Second t m))
+      (@Set.instMembership.{0} (Proof37.Second t m)) (Proof37.Calibration.extras t m) y)
+'Proof37.Calibration.touch' depends on axioms: [propext]
+Proof37.Calibration.after_extras (t m : Nat) :
+  @Eq.{1}
+    (SimpleGraph.{0}
+      (@Set.Elem.{0} (Proof37.Second t m)
+        (@Compl.compl.{0} (Set.{0} (Proof37.Second t m)) (@Set.instCompl.{0} (Proof37.Second t m))
+          (Proof37.Calibration.extras t m))))
+    (@Proof37.Rest.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m) (Proof37.Calibration.extras t m))
+    (@Bot.bot.{0}
+      (SimpleGraph.{0}
+        (@Set.Elem.{0} (Proof37.Second t m)
+          (@Compl.compl.{0} (Set.{0} (Proof37.Second t m)) (@Set.instCompl.{0} (Proof37.Second t m))
+            (Proof37.Calibration.extras t m))))
+      (@BooleanAlgebra.toBot.{0}
+        (SimpleGraph.{0}
+          (@Set.Elem.{0} (Proof37.Second t m)
+            (@Compl.compl.{0} (Set.{0} (Proof37.Second t m)) (@Set.instCompl.{0} (Proof37.Second t m))
+              (Proof37.Calibration.extras t m))))
+        (@CompleteBooleanAlgebra.toBooleanAlgebra.{0}
+          (SimpleGraph.{0}
+            (@Set.Elem.{0} (Proof37.Second t m)
+              (@Compl.compl.{0} (Set.{0} (Proof37.Second t m)) (@Set.instCompl.{0} (Proof37.Second t m))
+                (Proof37.Calibration.extras t m))))
+          (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0}
+            (SimpleGraph.{0}
+              (@Set.Elem.{0} (Proof37.Second t m)
+                (@Compl.compl.{0} (Set.{0} (Proof37.Second t m)) (@Set.instCompl.{0} (Proof37.Second t m))
+                  (Proof37.Calibration.extras t m))))
+            (@SimpleGraph.completeAtomicBooleanAlgebra.{0}
+              (@Set.Elem.{0} (Proof37.Second t m)
+                (@Compl.compl.{0} (Set.{0} (Proof37.Second t m)) (@Set.instCompl.{0} (Proof37.Second t m))
+                  (Proof37.Calibration.extras t m))))))))
+'Proof37.Calibration.after_extras' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.order_rest.{u_1} {V : Type u_1} [Finite.{u_1 + 1} V] (U : Set.{u_1} V) :
+  @Eq.{1} Nat
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (Nat.card.{u_1} (@Set.Elem.{u_1} V (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) U)))
+      (@Set.ncard.{u_1} V U))
+    (Nat.card.{u_1} V)
+'Proof37.Calibration.order_rest' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.second_count (t m : Nat) :
+  @Eq.{1} Nat (@Proof37.oddCount.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m) (Proof37.Calibration.extras t m))
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+'Proof37.Calibration.second_count' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.small_match {t m : Nat}
+  (hs :
+    @LE.le.{0} Nat instLENat
+      (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)) :
+  @Proof37.Matching.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m)
+    (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) m
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+'Proof37.Calibration.small_match' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.second_small {t m : Nat}
+  (ht :
+    @LE.le.{0} Nat instLENat
+      (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t))
+  (hm : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m) :
+  And
+    (@IsGreatest.{0} Nat instLENat
+      (@Set.ofPred.{0} Nat fun (r : Nat) => @Proof37.Matching.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m) r)
+      (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (And
+      (@Eq.{1} Nat
+        (@Proof37.oddCount.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m) (Proof37.Calibration.extras t m))
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t))
+      (@Eq.{1} Nat
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@Proof37.oddCount.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m) (Proof37.Calibration.extras t m))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) m
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (Nat.card.{0} (Proof37.Second t m))
+          (@Set.ncard.{0} (Proof37.Second t m) (Proof37.Calibration.extras t m)))))
+'Proof37.Calibration.second_small' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.universal_extra {t m : Nat} {x : Proof37.Second t m}
+  (hx :
+    @Membership.mem.{0, 0} (Proof37.Second t m) (Set.{0} (Proof37.Second t m))
+      (@Set.instMembership.{0} (Proof37.Second t m)) (Proof37.Calibration.extras t m) x)
+  (y : Proof37.Second t m) (hne : @Ne.{1} (Proof37.Second t m) x y) :
+  @SimpleGraph.Adj.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m) x y
+'Proof37.Calibration.universal_extra' depends on axioms: [propext]
+Proof37.Calibration.one_odd {t m : Nat} {U : Set.{0} (Proof37.Second t m)}
+  (h :
+    Not
+      (@LE.le.{0} (Set.{0} (Proof37.Second t m)) (@Set.instLE.{0} (Proof37.Second t m)) (Proof37.Calibration.extras t m)
+        U)) :
+  @LE.le.{0} Nat instLENat (@Proof37.oddCount.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m) U)
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+'Proof37.Calibration.one_odd' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Calibration.second_large {t m : Nat}
+  (h :
+    @LT.lt.{0} Nat instLTNat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+      (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) :
+  And
+    (@IsGreatest.{0} Nat instLENat
+      (@Set.ofPred.{0} Nat fun (r : Nat) => @Proof37.Matching.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m) r)
+      (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) (Nat.card.{0} (Proof37.Second t m))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (And
+      (@Eq.{1} Nat
+        (@Proof37.oddCount.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m)
+          (@EmptyCollection.emptyCollection.{0} (Set.{0} (Proof37.Second t m))
+            (@Set.instEmptyCollection.{0} (Proof37.Second t m))))
+        (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod) (Nat.card.{0} (Proof37.Second t m))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@Eq.{1} Nat
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@Proof37.oddCount.{0} (Proof37.Second t m) (Proof37.Calibration.GB t m)
+            (@EmptyCollection.emptyCollection.{0} (Set.{0} (Proof37.Second t m))
+              (@Set.instEmptyCollection.{0} (Proof37.Second t m))))
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) (Nat.card.{0} (Proof37.Second t m))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+        (Nat.card.{0} (Proof37.Second t m))))
+'Proof37.Calibration.second_large' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.exists_outside.{u_1} {I : Type u_1} [Finite.{u_1 + 1} I] {S : Set.{u_1} I}
+  (h : @LT.lt.{0} Nat instLTNat (@Set.ncard.{u_1} I S) (Nat.card.{u_1} I)) :
+  @Exists.{u_1 + 1} I fun (i : I) => Not (@Membership.mem.{u_1, u_1} I (Set.{u_1} I) (@Set.instMembership.{u_1} I) S i)
+'Proof37.exists_outside' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.min_object.{u_1} {I : Type u_1} [Finite.{u_1 + 1} I] (f : I → Nat)
+  (h : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (Nat.card.{u_1} I)) :
+  @Exists.{u_1 + 1} I fun (a : I) => ∀ (i : I), @LE.le.{0} Nat instLENat (f a) (f i)
+'Proof37.min_object' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.max_other.{u_1} {I : Type u_1} [Finite.{u_1 + 1} I] (f : I → Nat) (a : I)
+  (h : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (Nat.card.{u_1} I)) :
+  @Exists.{u_1 + 1} I fun (c : I) =>
+    And (@Ne.{u_1 + 1} I c a) (∀ (i : I), @Ne.{u_1 + 1} I i a → @LE.le.{0} Nat instLENat (f i) (f c))
+'Proof37.max_other' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.fourth.{u_1} {I : Type u_1} [Finite.{u_1 + 1} I] {a b c : I}
+  (h : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) (Nat.card.{u_1} I)) :
+  @Exists.{u_1 + 1} I fun (d : I) => And (@Ne.{u_1 + 1} I d a) (And (@Ne.{u_1 + 1} I d b) (@Ne.{u_1 + 1} I d c))
+'Proof37.fourth' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.count_complement.{u_2} {V : Type u_2} [Finite.{u_2 + 1} V] (G : SimpleGraph.{u_2} V) (T : Set.{u_2} V)
+  (S : Set.{u_2} (@SimpleGraph.ConnectedComponent.{u_2} V G))
+  (h :
+    ∀ (x : V),
+      @Membership.mem.{u_2, u_2} V (Set.{u_2} V) (@Set.instMembership.{u_2} V) T x →
+        @Membership.mem.{u_2, u_2} (@SimpleGraph.ConnectedComponent.{u_2} V G)
+          (Set.{u_2} (@SimpleGraph.ConnectedComponent.{u_2} V G))
+          (@Set.instMembership.{u_2} (@SimpleGraph.ConnectedComponent.{u_2} V G)) S
+          (@SimpleGraph.connectedComponentMk.{u_2} V G x)) :
+  @LE.le.{0} Nat instLENat (Nat.card.{u_2} (@SimpleGraph.ConnectedComponent.{u_2} V G))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@Set.ncard.{u_2} V (@Compl.compl.{u_2} (Set.{u_2} V) (@Set.instCompl.{u_2} V) T))
+      (@Set.ncard.{u_2} (@SimpleGraph.ConnectedComponent.{u_2} V G) S))
+'Proof37.count_complement' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.outside.{u_2} {V : Type u_2} {G : SimpleGraph.{u_2} V} (a b : @SimpleGraph.ConnectedComponent.{u_2} V G) :
+  Set.{u_2} V
+'Proof37.outside' does not depend on any axioms
+Proof37.first_bound.{u_2} {V : Type u_2} [Finite.{u_2 + 1} V] {G : SimpleGraph.{u_2} V}
+  (a c : @SimpleGraph.ConnectedComponent.{u_2} V G) :
+  @LE.le.{0} Nat instLENat (Nat.card.{u_2} (@SimpleGraph.ConnectedComponent.{u_2} V G))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@Set.ncard.{u_2} V (@Proof37.outside.{u_2} V G a c))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+'Proof37.first_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.four_bound.{u_2} {V : Type u_2} [Finite.{u_2 + 1} V] {G : SimpleGraph.{u_2} V}
+  {a b c d : @SimpleGraph.ConnectedComponent.{u_2} V G}
+  (hab : @Ne.{u_2 + 1} (@SimpleGraph.ConnectedComponent.{u_2} V G) a b)
+  (hac : @Ne.{u_2 + 1} (@SimpleGraph.ConnectedComponent.{u_2} V G) a c)
+  (had : @Ne.{u_2 + 1} (@SimpleGraph.ConnectedComponent.{u_2} V G) a d)
+  (hbc : @Ne.{u_2 + 1} (@SimpleGraph.ConnectedComponent.{u_2} V G) b c)
+  (hbd : @Ne.{u_2 + 1} (@SimpleGraph.ConnectedComponent.{u_2} V G) b d)
+  (hcd : @Ne.{u_2 + 1} (@SimpleGraph.ConnectedComponent.{u_2} V G) c d) :
+  @LE.le.{0} Nat instLENat
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (Nat.card.{u_2} (@SimpleGraph.ConnectedComponent.{u_2} V G))
+            (@Set.ncard.{u_2} V (@SimpleGraph.ConnectedComponent.supp.{u_2} V G a)))
+          (@Set.ncard.{u_2} V (@SimpleGraph.ConnectedComponent.supp.{u_2} V G b)))
+        (@Set.ncard.{u_2} V (@SimpleGraph.ConnectedComponent.supp.{u_2} V G c)))
+      (@Set.ncard.{u_2} V (@SimpleGraph.ConnectedComponent.supp.{u_2} V G d)))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (Nat.card.{u_2} V)
+      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+'Proof37.four_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.choose_components.{u_2} {V : Type u_2} [Finite.{u_2 + 1} V] (G : SimpleGraph.{u_2} V) {t : Nat}
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+  (hk :
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) t
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (Nat.card.{u_2} (@SimpleGraph.ConnectedComponent.{u_2} V G)))
+  (hn :
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (Nat.card.{u_2} V)
+        (Nat.card.{u_2} (@SimpleGraph.ConnectedComponent.{u_2} V G)))) :
+  @Exists.{u_2 + 1} (@SimpleGraph.ConnectedComponent.{u_2} V G) fun (a : @SimpleGraph.ConnectedComponent.{u_2} V G) =>
+    @Exists.{u_2 + 1} (@SimpleGraph.ConnectedComponent.{u_2} V G) fun (c : @SimpleGraph.ConnectedComponent.{u_2} V G) =>
+      And (@Ne.{u_2 + 1} (@SimpleGraph.ConnectedComponent.{u_2} V G) a c)
+        (And (@LE.le.{0} Nat instLENat t (@Set.ncard.{u_2} V (@Proof37.outside.{u_2} V G a c)))
+          (∀ (b : @SimpleGraph.ConnectedComponent.{u_2} V G),
+            @Ne.{u_2 + 1} (@SimpleGraph.ConnectedComponent.{u_2} V G) b a →
+              @Ne.{u_2 + 1} (@SimpleGraph.ConnectedComponent.{u_2} V G) b c →
+                @LE.le.{0} Nat instLENat
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (@Set.ncard.{u_2} V (@Proof37.outside.{u_2} V G a b))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+'Proof37.choose_components' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.statement (t m : Nat)
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+  (hm : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m) :
+  @IsLeast.{0} Nat instLENat
+    (@Set.ofPred.{0} Nat fun (N : Nat) =>
+      And (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+        (∀
+          (c :
+            @Set.Elem.{0} (Sym2.{0} (Fin N))
+                (@SimpleGraph.edgeSet.{0} (Fin N)
+                  (@Top.top.{0} (SimpleGraph.{0} (Fin N))
+                    (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin N))
+                      (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin N))
+                        (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} (Fin N))
+                          (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin N))))))) →
+              Proof37.Colour),
+          have edge : (k : Proof37.Colour) → (x y : Fin N) → Prop := fun (k : Proof37.Colour) (x y : Fin N) =>
+            @Exists.{0}
+              (@Membership.mem.{0, 0} (Sym2.{0} (Fin N)) (Set.{0} (Sym2.{0} (Fin N)))
+                (@Set.instMembership.{0} (Sym2.{0} (Fin N)))
+                (@SimpleGraph.edgeSet.{0} (Fin N)
+                  (@Top.top.{0} (SimpleGraph.{0} (Fin N))
+                    (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin N))
+                      (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin N))
+                        (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} (Fin N))
+                          (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin N)))))))
+                (@Sym2.mk.{0} (Fin N) x y))
+              fun
+                (h :
+                  @Membership.mem.{0, 0} (Sym2.{0} (Fin N)) (Set.{0} (Sym2.{0} (Fin N)))
+                    (@Set.instMembership.{0} (Sym2.{0} (Fin N)))
+                    (@SimpleGraph.edgeSet.{0} (Fin N)
+                      (@Top.top.{0} (SimpleGraph.{0} (Fin N))
+                        (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin N))
+                          (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin N))
+                            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} (Fin N))
+                              (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin N)))))))
+                    (@Sym2.mk.{0} (Fin N) x y)) =>
+              @Eq.{1} Proof37.Colour
+                (c
+                  (@Subtype.mk.{1} (Sym2.{0} (Fin N))
+                    (fun (x : Sym2.{0} (Fin N)) =>
+                      @Membership.mem.{0, 0} (Sym2.{0} (Fin N)) (Set.{0} (Sym2.{0} (Fin N)))
+                        (@Set.instMembership.{0} (Sym2.{0} (Fin N)))
+                        (@SimpleGraph.edgeSet.{0} (Fin N)
+                          (@Top.top.{0} (SimpleGraph.{0} (Fin N))
+                            (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin N))
+                              (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin N))
+                                (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} (Fin N))
+                                  (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin N)))))))
+                        x)
+                    (@Sym2.mk.{0} (Fin N) x y) h))
+                k;
+          Or
+            (@Exists.{1} (Fin N) fun (x : Fin N) =>
+              @Exists.{1} (Function.Embedding.{1, 1} (Fin t) (Fin N))
+                fun (l : Function.Embedding.{1, 1} (Fin t) (Fin N)) =>
+                ∀ (i : Fin t),
+                  edge Proof37.Colour.red x
+                    (@DFunLike.coe.{1, 1, 1} (Function.Embedding.{1, 1} (Fin t) (Fin N)) (Fin t)
+                      (fun (x : Fin t) => Fin N) (@Function.instFunLikeEmbedding.{1, 1} (Fin t) (Fin N)) l i))
+            (Or
+              (@Exists.{1} (Function.Embedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin N))
+                fun (e : Function.Embedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin N)) =>
+                ∀ (i : Fin m),
+                  edge Proof37.Colour.green
+                    (@DFunLike.coe.{1, 1, 1} (Function.Embedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin N))
+                      (Prod.{0, 0} (Fin m) Bool) (fun (x : Prod.{0, 0} (Fin m) Bool) => Fin N)
+                      (@Function.instFunLikeEmbedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin N)) e
+                      (@Prod.mk.{0, 0} (Fin m) Bool i Bool.false))
+                    (@DFunLike.coe.{1, 1, 1} (Function.Embedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin N))
+                      (Prod.{0, 0} (Fin m) Bool) (fun (x : Prod.{0, 0} (Fin m) Bool) => Fin N)
+                      (@Function.instFunLikeEmbedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin N)) e
+                      (@Prod.mk.{0, 0} (Fin m) Bool i Bool.true)))
+              (@Exists.{1} (Fin N) fun (x : Fin N) =>
+                @Exists.{1} (Fin N) fun (y : Fin N) =>
+                  @Exists.{1} (Fin N) fun (z : Fin N) =>
+                    @Exists.{1} (Fin N) fun (w : Fin N) =>
+                      And (@Ne.{1} (Fin N) x y)
+                        (And (@Ne.{1} (Fin N) x z)
+                          (And (@Ne.{1} (Fin N) x w)
+                            (And (@Ne.{1} (Fin N) y z)
+                              (And (@Ne.{1} (Fin N) y w)
+                                (And (@Ne.{1} (Fin N) z w)
+                                  (And (edge Proof37.Colour.blue x y)
+                                    (And (edge Proof37.Colour.blue x z)
+                                      (And (edge Proof37.Colour.blue y z) (edge Proof37.Colour.blue x w)))))))))))))
+    (@Max.max.{0} Nat Nat.instMax
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+        t)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+        m))
+'Proof37.statement' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Matching.{u_1} {V : Type u_1} (G : SimpleGraph.{u_1} V) (m : Nat) : Prop
+'Proof37.Matching' does not depend on any axioms
+Proof37.Rest.{u_1} {V : Type u_1} (G : SimpleGraph.{u_1} V) (U : Set.{u_1} V) :
+  SimpleGraph.{u_1} (@Set.Elem.{u_1} V (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) U))
+'Proof37.Rest' depends on axioms: [propext, Quot.sound.{u}]
+Proof37.oddCount.{u_1} {V : Type u_1} (G : SimpleGraph.{u_1} V) (U : Set.{u_1} V) : Nat
+'Proof37.oddCount' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Colour : Type
+'Proof37.Colour' does not depend on any axioms
+Proof37.Painting.{u_2} (V : Type u_2) : Type u_2
+'Proof37.Painting' does not depend on any axioms
+Proof37.Painting.graph.{u_1} {V : Type u_1} (P : Proof37.Painting.{u_1} V) (c : Proof37.Colour) : SimpleGraph.{u_1} V
+'Proof37.Painting.graph' does not depend on any axioms
+Proof37.Painting.Star.{u_1} {V : Type u_1} (P : Proof37.Painting.{u_1} V) (t : Nat) : Prop
+'Proof37.Painting.Star' does not depend on any axioms
+Proof37.Painting.Paw.{u_1} {V : Type u_1} (P : Proof37.Painting.{u_1} V) : Prop
+'Proof37.Painting.Paw' does not depend on any axioms
+Proof37.Painting.Hit.{u_1} {V : Type u_1} (P : Proof37.Painting.{u_1} V) (t m : Nat) : Prop
+'Proof37.Painting.Hit' does not depend on any axioms
+Proof37.Forces (t m N : Nat) : Prop
+'Proof37.Forces' does not depend on any axioms
+Proof37.bound (t m : Nat) : Nat
+'Proof37.bound' does not depend on any axioms
+Proof37.threshold (t m N : Nat)
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+  (hm : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m) :
+  Iff (Proof37.Forces t m N)
+    (@LE.le.{0} Nat instLENat
+      (@Max.max.{0} Nat Nat.instMax
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+          t)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+          m))
+      N)
+'Proof37.threshold' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.exact_ramsey (t m : Nat)
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+  (hm : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m) :
+  @IsLeast.{0} Nat instLENat (@Set.ofPred.{0} Nat fun (N : Nat) => Proof37.Forces t m N)
+    (@Max.max.{0} Nat Nat.instMax
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+        t)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+        m))
+'Proof37.exact_ramsey' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.First (t m : Nat) : Type
+'Proof37.First' does not depend on any axioms
+Proof37.Second (t m : Nat) : Type
+'Proof37.Second' does not depend on any axioms
+Proof37.first (t m : Nat) : Proof37.Painting.{0} (Proof37.First t m)
+'Proof37.first' depends on axioms: [propext]
+Proof37.second (t m : Nat) : Proof37.Painting.{0} (Proof37.Second t m)
+'Proof37.second' depends on axioms: [propext]
+Proof37.first_no_star {t m : Nat}
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t) :
+  Not (@Proof37.Painting.Star.{0} (Proof37.First t m) (Proof37.first t m) t)
+'Proof37.first_no_star' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.first_no_paw (t m : Nat) : Not (@Proof37.Painting.Paw.{0} (Proof37.First t m) (Proof37.first t m))
+'Proof37.first_no_paw' depends on axioms: [propext]
+Proof37.first_no_matching {m : Nat} (t : Nat)
+  (hm : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m) :
+  Not
+    (@Proof37.Matching.{0} (Proof37.First t m)
+      (@Proof37.Painting.graph.{0} (Proof37.First t m) (Proof37.first t m) Proof37.Colour.green) m)
+'Proof37.first_no_matching' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.second_no_star {t m : Nat}
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t) :
+  Not (@Proof37.Painting.Star.{0} (Proof37.Second t m) (Proof37.second t m) t)
+'Proof37.second_no_star' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.second_no_paw (t m : Nat) : Not (@Proof37.Painting.Paw.{0} (Proof37.Second t m) (Proof37.second t m))
+'Proof37.second_no_paw' depends on axioms: [propext]
+Proof37.second_no_matching {m : Nat} (t : Nat)
+  (hm : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m) :
+  Not
+    (@Proof37.Matching.{0} (Proof37.Second t m)
+      (@Proof37.Painting.graph.{0} (Proof37.Second t m) (Proof37.second t m) Proof37.Colour.green) m)
+'Proof37.second_no_matching' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.first_avoids {t m : Nat}
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+  (hm : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m) :
+  Not (@Proof37.Painting.Hit.{0} (Proof37.First t m) (Proof37.first t m) t m)
+'Proof37.first_avoids' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.second_avoids {t m : Nat}
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+  (hm : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m) :
+  Not (@Proof37.Painting.Hit.{0} (Proof37.Second t m) (Proof37.second t m) t m)
+'Proof37.second_avoids' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.order_first (t m : Nat) :
+  @Eq.{1} Nat (Nat.card.{0} (Proof37.First t m))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) t
+      (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'Proof37.order_first' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.order_second (t m : Nat) :
+  @Eq.{1} Nat (Nat.card.{0} (Proof37.Second t m))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) t t)
+      (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) m
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'Proof37.order_second' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.lower {t m : Nat}
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+  (hm : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m) {N : Nat}
+  (h : Proof37.Forces t m N) : @LE.le.{0} Nat instLENat (Proof37.bound t m) N
+'Proof37.lower' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.no_paw.{u_1} {V : Type u_1} {P : Proof37.Painting.{u_1} V} (side : V → Bool)
+  (h :
+    ∀ (x y : V),
+      @Eq.{1} Proof37.Colour (@Proof37.Painting.col.{u_1} V P x y) Proof37.Colour.blue →
+        @Ne.{1} Bool (side x) (side y)) :
+  Not (@Proof37.Painting.Paw.{u_1} V P)
+'Proof37.no_paw' does not depend on any axioms
+Proof37.no_star.{u_1} {V : Type u_1} {P : Proof37.Painting.{u_1} V} {t : Nat} [Finite.{u_1 + 1} V]
+  (h :
+    ∀ (x : V),
+      @Exists.{u_1 + 1} (Set.{u_1} V) fun (S : Set.{u_1} V) =>
+        And (@LE.le.{0} Nat instLENat (@Set.ncard.{u_1} V S) t)
+          (And (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) S x)
+            (∀ (y : V),
+              @Eq.{1} Proof37.Colour (@Proof37.Painting.col.{u_1} V P x y) Proof37.Colour.red →
+                @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) S y))) :
+  Not (@Proof37.Painting.Star.{u_1} V P t)
+'Proof37.no_star' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.no_match_inside.{u_1} {V : Type u_1} {P : Proof37.Painting.{u_1} V} {m : Nat} [Finite.{u_1 + 1} V]
+  (S : Set.{u_1} V)
+  (hs :
+    @LT.lt.{0} Nat instLTNat (@Set.ncard.{u_1} V S)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+  (h :
+    ∀ (x y : V),
+      @Eq.{1} Proof37.Colour (@Proof37.Painting.col.{u_1} V P x y) Proof37.Colour.green →
+        And (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) S x)
+          (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) S y)) :
+  Not (@Proof37.Matching.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green) m)
+'Proof37.no_match_inside' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.no_match_cover.{u_1} {V : Type u_1} {P : Proof37.Painting.{u_1} V} {m : Nat} [Finite.{u_1 + 1} V]
+  (S : Set.{u_1} V) (hs : @LT.lt.{0} Nat instLTNat (@Set.ncard.{u_1} V S) m)
+  (h :
+    ∀ (x y : V),
+      @Eq.{1} Proof37.Colour (@Proof37.Painting.col.{u_1} V P x y) Proof37.Colour.green →
+        Or (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) S x)
+          (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) S y)) :
+  Not (@Proof37.Matching.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green) m)
+'Proof37.no_match_cover' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.not_forced.{u_1} {V : Type u_1} {t m : Nat} [Finite.{u_1 + 1} V] {N : Nat} (P : Proof37.Painting.{u_1} V)
+  (h : Not (@Proof37.Painting.Hit.{u_1} V P t m)) (hc : @LE.le.{0} Nat instLENat N (Nat.card.{u_1} V)) :
+  Not (Proof37.Forces t m N)
+'Proof37.not_forced' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.Edges.{u_2} (V : Type u_2) : Set.{u_2} (Sym2.{u_2} V)
+'Proof37.Original.Edges' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.Has.{u_1} {V : Type u_1}
+  (c : @Set.Elem.{u_1} (Sym2.{u_1} V) (Proof37.Original.Edges.{u_1} V) → Proof37.Colour) (k : Proof37.Colour)
+  (x y : V) : Prop
+'Proof37.Original.Has' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.Wins.{u_1} {V : Type u_1}
+  (c : @Set.Elem.{u_1} (Sym2.{u_1} V) (Proof37.Original.Edges.{u_1} V) → Proof37.Colour) (t m : Nat) : Prop
+'Proof37.Original.Wins' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.extend.{u_1} {V : Type u_1}
+  (c : @Set.Elem.{u_1} (Sym2.{u_1} V) (Proof37.Original.Edges.{u_1} V) → Proof37.Colour) (e : Sym2.{u_1} V) :
+  Proof37.Colour
+'Proof37.Original.extend' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.paint.{u_1} {V : Type u_1}
+  (c : @Set.Elem.{u_1} (Sym2.{u_1} V) (Proof37.Original.Edges.{u_1} V) → Proof37.Colour) : Proof37.Painting.{u_1} V
+'Proof37.Original.paint' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.restrict.{u_1} {V : Type u_1} (P : Proof37.Painting.{u_1} V)
+  (e : @Set.Elem.{u_1} (Sym2.{u_1} V) (Proof37.Original.Edges.{u_1} V)) : Proof37.Colour
+'Proof37.Original.restrict' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.is_edge.{u_1} {V : Type u_1} (x y : V) :
+  Iff
+    (@Membership.mem.{u_1, u_1} (Sym2.{u_1} V) (Set.{u_1} (Sym2.{u_1} V)) (@Set.instMembership.{u_1} (Sym2.{u_1} V))
+      (@SimpleGraph.edgeSet.{u_1} V
+        (@Top.top.{u_1} (SimpleGraph.{u_1} V)
+          (@BooleanAlgebra.toTop.{u_1} (SimpleGraph.{u_1} V)
+            (@CompleteBooleanAlgebra.toBooleanAlgebra.{u_1} (SimpleGraph.{u_1} V)
+              (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{u_1} (SimpleGraph.{u_1} V)
+                (@SimpleGraph.completeAtomicBooleanAlgebra.{u_1} V))))))
+      (@Sym2.mk.{u_1} V x y))
+    (@Ne.{u_1 + 1} V x y)
+'Proof37.Original.is_edge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.has_restrict.{u_1} {V : Type u_1} (P : Proof37.Painting.{u_1} V) (k : Proof37.Colour) (x y : V) :
+  Iff (@Proof37.Original.Has.{u_1} V (@Proof37.Original.restrict.{u_1} V P) k x y)
+    (@SimpleGraph.Adj.{u_1} V (@Proof37.Painting.graph.{u_1} V P k) x y)
+'Proof37.Original.has_restrict' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.has_paint.{u_1} {V : Type u_1}
+  (c : @Set.Elem.{u_1} (Sym2.{u_1} V) (Proof37.Original.Edges.{u_1} V) → Proof37.Colour) (k : Proof37.Colour)
+  (x y : V) :
+  Iff (@Proof37.Original.Has.{u_1} V c k x y)
+    (@SimpleGraph.Adj.{u_1} V (@Proof37.Painting.graph.{u_1} V (@Proof37.Original.paint.{u_1} V c) k) x y)
+'Proof37.Original.has_paint' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.pairs.{u_1} {V : Type u_1} {m : Nat} {a b : Fin m → V}
+  (ha : @Function.Injective.{1, u_1 + 1} (Fin m) V a) (hb : @Function.Injective.{1, u_1 + 1} (Fin m) V b)
+  (hd : ∀ (i j : Fin m), @Ne.{u_1 + 1} V (a i) (b j)) : Function.Embedding.{1, u_1 + 1} (Prod.{0, 0} (Fin m) Bool) V
+'Proof37.Original.pairs' does not depend on any axioms
+Proof37.Original.match_iff.{u_1} {V : Type u_1} {m : Nat}
+  {c : @Set.Elem.{u_1} (Sym2.{u_1} V) (Proof37.Original.Edges.{u_1} V) → Proof37.Colour} {P : Proof37.Painting.{u_1} V}
+  (h :
+    ∀ (k : Proof37.Colour) (x y : V),
+      Iff (@Proof37.Original.Has.{u_1} V c k x y)
+        (@SimpleGraph.Adj.{u_1} V (@Proof37.Painting.graph.{u_1} V P k) x y)) :
+  Iff
+    (@Exists.{u_1 + 1} (Function.Embedding.{1, u_1 + 1} (Prod.{0, 0} (Fin m) Bool) V)
+      fun (e : Function.Embedding.{1, u_1 + 1} (Prod.{0, 0} (Fin m) Bool) V) =>
+      ∀ (i : Fin m),
+        @Proof37.Original.Has.{u_1} V c Proof37.Colour.green
+          (@DFunLike.coe.{u_1 + 1, 1, u_1 + 1} (Function.Embedding.{1, u_1 + 1} (Prod.{0, 0} (Fin m) Bool) V)
+            (Prod.{0, 0} (Fin m) Bool) (fun (x : Prod.{0, 0} (Fin m) Bool) => V)
+            (@Function.instFunLikeEmbedding.{1, u_1 + 1} (Prod.{0, 0} (Fin m) Bool) V) e
+            (@Prod.mk.{0, 0} (Fin m) Bool i Bool.false))
+          (@DFunLike.coe.{u_1 + 1, 1, u_1 + 1} (Function.Embedding.{1, u_1 + 1} (Prod.{0, 0} (Fin m) Bool) V)
+            (Prod.{0, 0} (Fin m) Bool) (fun (x : Prod.{0, 0} (Fin m) Bool) => V)
+            (@Function.instFunLikeEmbedding.{1, u_1 + 1} (Prod.{0, 0} (Fin m) Bool) V) e
+            (@Prod.mk.{0, 0} (Fin m) Bool i Bool.true)))
+    (@Proof37.Matching.{u_1} V (@Proof37.Painting.graph.{u_1} V P Proof37.Colour.green) m)
+'Proof37.Original.match_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.wins_iff.{u_1} {V : Type u_1} {t m : Nat}
+  {c : @Set.Elem.{u_1} (Sym2.{u_1} V) (Proof37.Original.Edges.{u_1} V) → Proof37.Colour} {P : Proof37.Painting.{u_1} V}
+  (h :
+    ∀ (k : Proof37.Colour) (x y : V),
+      Iff (@Proof37.Original.Has.{u_1} V c k x y)
+        (@SimpleGraph.Adj.{u_1} V (@Proof37.Painting.graph.{u_1} V P k) x y)) :
+  Iff (@Proof37.Original.Wins.{u_1} V c t m) (@Proof37.Painting.Hit.{u_1} V P t m)
+'Proof37.Original.wins_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.forces_iff (t m N : Nat) :
+  Iff
+    (And (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+      (∀ (c : @Set.Elem.{0} (Sym2.{0} (Fin N)) (Proof37.Original.Edges.{0} (Fin N)) → Proof37.Colour),
+        @Proof37.Original.Wins.{0} (Fin N) c t m))
+    (Proof37.Forces t m N)
+'Proof37.Original.forces_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Original.ramsey (t m : Nat)
+  (ht : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t)
+  (hm : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m) :
+  @IsLeast.{0} Nat instLENat
+    (@Set.ofPred.{0} Nat fun (N : Nat) =>
+      And (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) N)
+        (∀ (c : @Set.Elem.{0} (Sym2.{0} (Fin N)) (Proof37.Original.Edges.{0} (Fin N)) → Proof37.Colour),
+          @Proof37.Original.Wins.{0} (Fin N) c t m))
+    (@Max.max.{0} Nat Nat.instMax
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+        t)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+        m))
+'Proof37.Original.ramsey' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.pad.{u_1, u_4} {V : Type u_1} (G : SimpleGraph.{u_1} V) (D : Type u_4) :
+  SimpleGraph.{max u_4 u_1} (Sum.{u_1, u_4} V D)
+'Proof37.pad' depends on axioms: [propext]
+Proof37.cut.{u_1, u_4} {V : Type u_1} (D : Type u_4) (U : Set.{u_1} V) : Set.{max u_4 u_1} (Sum.{u_1, u_4} V D)
+'Proof37.cut' does not depend on any axioms
+Proof37.cut_eq.{u_1, u_3} {V : Type u_1} {D : Type u_3} {X : Set.{max u_3 u_1} (Sum.{u_1, u_3} V D)}
+  (h :
+    ∀ (d : D),
+      @Membership.mem.{max u_3 u_1, max u_1 u_3} (Sum.{u_1, u_3} V D) (Set.{max u_3 u_1} (Sum.{u_1, u_3} V D))
+        (@Set.instMembership.{max u_1 u_3} (Sum.{u_1, u_3} V D)) X (@Sum.inr.{u_1, u_3} V D d)) :
+  @Eq.{max (u_1 + 1) (u_3 + 1)} (Set.{max u_3 u_1} (Sum.{u_1, u_3} V D)) X
+    (@Proof37.cut.{u_1, u_3} V D (@Set.preimage.{u_1, max u_3 u_1} V (Sum.{u_1, u_3} V D) (@Sum.inl.{u_1, u_3} V D) X))
+'Proof37.cut_eq' depends on axioms: [propext, Quot.sound.{u}]
+Proof37.odd_iso.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph.{u_1} V} {H : SimpleGraph.{u_2} W}
+  (e : @SimpleGraph.Iso.{u_1, u_2} V W G H) :
+  @Eq.{1} Nat (@Set.ncard.{u_1} (@SimpleGraph.ConnectedComponent.{u_1} V G) (@SimpleGraph.oddComponents.{u_1} V G))
+    (@Set.ncard.{u_2} (@SimpleGraph.ConnectedComponent.{u_2} W H) (@SimpleGraph.oddComponents.{u_2} W H))
+'Proof37.odd_iso' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.LeftOver.{u_1} {V : Type u_1} (G : SimpleGraph.{u_1} V) (U : Set.{u_1} V) : Set.{u_1} V
+'Proof37.LeftOver' does not depend on any axioms
+Proof37.card_left.{u_1} {V : Type u_1} [Finite.{u_1 + 1} V] (G : SimpleGraph.{u_1} V) (U : Set.{u_1} V) :
+  @Eq.{1} Nat
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (Nat.card.{u_1} (@Set.Elem.{u_1} V (@Proof37.LeftOver.{u_1} V G U))) (@Set.ncard.{u_1} V U))
+    (Nat.card.{u_1} V)
+'Proof37.card_left' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.liftRest.{u_1, u_4} {V : Type u_1} (G : SimpleGraph.{u_1} V) (D : Type u_4) (U : Set.{u_1} V) :
+  @Set.Elem.{u_1} V (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) U) →
+    @Set.Elem.{max u_1 u_4} (Sum.{u_1, u_4} V D)
+      (@Proof37.LeftOver.{max u_1 u_4} (Sum.{u_1, u_4} V D) (@Proof37.pad.{u_1, u_4} V G D)
+        (@Proof37.cut.{u_1, u_4} V D U))
+'Proof37.liftRest' depends on axioms: [propext]
+Proof37.lift_bijective.{u_1, u_4} {V : Type u_1} (G : SimpleGraph.{u_1} V) (D : Type u_4) (U : Set.{u_1} V) :
+  @Function.Bijective.{u_1 + 1, max (u_1 + 1) (u_4 + 1)}
+    (@Set.Elem.{u_1} V (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) U))
+    (@Set.Elem.{max u_1 u_4} (Sum.{u_1, u_4} V D)
+      (@Proof37.LeftOver.{max u_1 u_4} (Sum.{u_1, u_4} V D) (@Proof37.pad.{u_1, u_4} V G D)
+        (@Proof37.cut.{u_1, u_4} V D U)))
+    (@Proof37.liftRest.{u_1, u_4} V G D U)
+'Proof37.lift_bijective' depends on axioms: [propext]
+Proof37.restIso.{u_1, u_4} {V : Type u_1} (G : SimpleGraph.{u_1} V) (D : Type u_4) (U : Set.{u_1} V) :
+  @SimpleGraph.Iso.{u_1, max u_1 u_4} (@Set.Elem.{u_1} V (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) U))
+    (@Set.Elem.{max u_1 u_4} (Sum.{u_1, u_4} V D)
+      (@SimpleGraph.Subgraph.verts.{max u_1 u_4} (Sum.{u_1, u_4} V D) (@Proof37.pad.{u_1, u_4} V G D)
+        (@SimpleGraph.Subgraph.deleteVerts.{max u_1 u_4} (Sum.{u_1, u_4} V D) (@Proof37.pad.{u_1, u_4} V G D)
+          (@Top.top.{max u_1 u_4}
+            (@SimpleGraph.Subgraph.{max u_1 u_4} (Sum.{u_1, u_4} V D) (@Proof37.pad.{u_1, u_4} V G D))
+            (@SimpleGraph.Subgraph.instTop.{max u_1 u_4} (Sum.{u_1, u_4} V D) (@Proof37.pad.{u_1, u_4} V G D)))
+          (@Proof37.cut.{u_1, u_4} V D U))))
+    (@Proof37.Rest.{u_1} V G U)
+    (@SimpleGraph.Subgraph.coe.{max u_1 u_4} (Sum.{u_1, u_4} V D) (@Proof37.pad.{u_1, u_4} V G D)
+      (@SimpleGraph.Subgraph.deleteVerts.{max u_1 u_4} (Sum.{u_1, u_4} V D) (@Proof37.pad.{u_1, u_4} V G D)
+        (@Top.top.{max u_1 u_4}
+          (@SimpleGraph.Subgraph.{max u_1 u_4} (Sum.{u_1, u_4} V D) (@Proof37.pad.{u_1, u_4} V G D))
+          (@SimpleGraph.Subgraph.instTop.{max u_1 u_4} (Sum.{u_1, u_4} V D) (@Proof37.pad.{u_1, u_4} V G D)))
+        (@Proof37.cut.{u_1, u_4} V D U)))
+'Proof37.restIso' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.card_cut.{u_1, u_3} {V : Type u_1} {D : Type u_3} [Finite.{u_1 + 1} V] [Finite.{u_3 + 1} D]
+  (G : SimpleGraph.{u_1} V) (U : Set.{u_1} V) :
+  @Eq.{1} Nat (@Set.ncard.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.cut.{u_1, u_3} V D U))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Set.ncard.{u_1} V U) (Nat.card.{u_3} D))
+'Proof37.card_cut' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.pad_right.{u_1, u_3} {V : Type u_1} {D : Type u_3} (G : SimpleGraph.{u_1} V) (d : D) (x : Sum.{u_1, u_3} V D)
+  (h : @Ne.{max (u_1 + 1) (u_3 + 1)} (Sum.{u_1, u_3} V D) (@Sum.inr.{u_1, u_3} V D d) x) :
+  @SimpleGraph.Adj.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D) (@Sum.inr.{u_1, u_3} V D d) x
+'Proof37.pad_right' depends on axioms: [propext]
+Proof37.gap_two.{u_1} {V : Type u_1} {G : SimpleGraph.{u_1} V} [Finite.{u_1 + 1} V] {X : Set.{u_1} V}
+  (h : @SimpleGraph.IsTutteViolator.{u_1} V G X) (he : @Even.{0} Nat instAddNat (Nat.card.{u_1} V)) :
+  @LE.le.{0} Nat instLENat
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Set.ncard.{u_1} V X)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    (@Set.ncard.{u_1}
+      (@SimpleGraph.ConnectedComponent.{u_1}
+        (@Set.Elem.{u_1} V
+          (@SimpleGraph.Subgraph.verts.{u_1} V G
+            (@SimpleGraph.Subgraph.deleteVerts.{u_1} V G
+              (@Top.top.{u_1} (@SimpleGraph.Subgraph.{u_1} V G) (@SimpleGraph.Subgraph.instTop.{u_1} V G)) X)))
+        (@SimpleGraph.Subgraph.coe.{u_1} V G
+          (@SimpleGraph.Subgraph.deleteVerts.{u_1} V G
+            (@Top.top.{u_1} (@SimpleGraph.Subgraph.{u_1} V G) (@SimpleGraph.Subgraph.instTop.{u_1} V G)) X)))
+      (@SimpleGraph.oddComponents.{u_1}
+        (@Set.Elem.{u_1} V
+          (@SimpleGraph.Subgraph.verts.{u_1} V G
+            (@SimpleGraph.Subgraph.deleteVerts.{u_1} V G
+              (@Top.top.{u_1} (@SimpleGraph.Subgraph.{u_1} V G) (@SimpleGraph.Subgraph.instTop.{u_1} V G)) X)))
+        (@SimpleGraph.Subgraph.coe.{u_1} V G
+          (@SimpleGraph.Subgraph.deleteVerts.{u_1} V G
+            (@Top.top.{u_1} (@SimpleGraph.Subgraph.{u_1} V G) (@SimpleGraph.Subgraph.instTop.{u_1} V G)) X))))
+'Proof37.gap_two' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.at_most_one.{u_1} {V : Type u_1} {G : SimpleGraph.{u_1} V} [Finite.{u_1 + 1} V] (x : V)
+  (h : ∀ (y : V), @Ne.{u_1 + 1} V x y → @SimpleGraph.Adj.{u_1} V G x y) :
+  @LE.le.{0} Nat instLENat
+    (@Set.ncard.{u_1} (@SimpleGraph.ConnectedComponent.{u_1} V G) (@SimpleGraph.oddComponents.{u_1} V G))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+'Proof37.at_most_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.must_delete.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph.{u_1} V} [Finite.{u_1 + 1} V]
+  [Finite.{u_3 + 1} D] {X : Set.{max u_3 u_1} (Sum.{u_1, u_3} V D)}
+  (h : @SimpleGraph.IsTutteViolator.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D) X)
+  (he : @Even.{0} Nat instAddNat (Nat.card.{max u_3 u_1} (Sum.{u_1, u_3} V D))) (d : D) :
+  @Membership.mem.{max u_3 u_1, max u_1 u_3} (Sum.{u_1, u_3} V D) (Set.{max u_3 u_1} (Sum.{u_1, u_3} V D))
+    (@Set.instMembership.{max u_1 u_3} (Sum.{u_1, u_3} V D)) X (@Sum.inr.{u_1, u_3} V D d)
+'Proof37.must_delete' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.cut_count.{u_1, u_3} {V : Type u_1} {D : Type u_3} [Finite.{u_1 + 1} V] [Finite.{u_3 + 1} D]
+  (G : SimpleGraph.{u_1} V) (U : Set.{u_1} V) :
+  Iff
+    (@SimpleGraph.IsTutteViolator.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D)
+      (@Proof37.cut.{u_1, u_3} V D U))
+    (@LT.lt.{0} Nat instLTNat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Set.ncard.{u_1} V U) (Nat.card.{u_3} D))
+      (@Proof37.oddCount.{u_1} V G U))
+'Proof37.cut_count' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.takeFin.{u_1} {V : Type u_1} {m : Nat} [Finite.{u_1 + 1} V]
+  (h : @LE.le.{0} Nat instLENat m (Nat.card.{u_1} V)) : Function.Embedding.{1, u_1 + 1} (Fin m) V
+'Proof37.takeFin' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.pair_card.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Finite.{u_1 + 1} V] {a b : I → V}
+  (ha : @Function.Injective.{u_2 + 1, u_1 + 1} I V a) (hb : @Function.Injective.{u_2 + 1, u_1 + 1} I V b)
+  (h : ∀ (i j : I), @Ne.{u_1 + 1} V (a i) (b j)) :
+  @Eq.{1} Nat
+    (@Set.ncard.{u_1} V
+      (@Union.union.{u_1} (Set.{u_1} V) (@Set.instUnion.{u_1} V) (@Set.range.{u_1, u_2 + 1} V I a)
+        (@Set.range.{u_1, u_2 + 1} V I b)))
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (Nat.card.{u_2} I))
+'Proof37.pair_card' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.fin_pair_card.{u_1} {V : Type u_1} {m : Nat} [Finite.{u_1 + 1} V] {a b : Fin m → V}
+  (ha : @Function.Injective.{1, u_1 + 1} (Fin m) V a) (hb : @Function.Injective.{1, u_1 + 1} (Fin m) V b)
+  (h : ∀ (i j : Fin m), @Ne.{u_1 + 1} V (a i) (b j)) :
+  @Eq.{1} Nat
+    (@Set.ncard.{u_1} V
+      (@Union.union.{u_1} (Set.{u_1} V) (@Set.instUnion.{u_1} V) (@Set.range.{u_1, 1} V (Fin m) a)
+        (@Set.range.{u_1, 1} V (Fin m) b)))
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+'Proof37.fin_pair_card' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Matching.size.{u_1} {V : Type u_1} {G : SimpleGraph.{u_1} V} {m : Nat} [Finite.{u_1 + 1} V]
+  (h : @Proof37.Matching.{u_1} V G m) :
+  @LE.le.{0} Nat instLENat
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+    (Nat.card.{u_1} V)
+'Proof37.Matching.size' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.perfect_of_pairs.{u_1, u_2} {V : Type u_1} {I : Type u_2} {G : SimpleGraph.{u_1} V} {a b : I → V}
+  (ha : @Function.Injective.{u_2 + 1, u_1 + 1} I V a) (hb : @Function.Injective.{u_2 + 1, u_1 + 1} I V b)
+  (hd : ∀ (i j : I), @Ne.{u_1 + 1} V (a i) (b j)) (he : ∀ (i : I), @SimpleGraph.Adj.{u_1} V G (a i) (b i))
+  (hc :
+    ∀ (x : V),
+      @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+        (@Union.union.{u_1} (Set.{u_1} V) (@Set.instUnion.{u_1} V) (@Set.range.{u_1, u_2 + 1} V I a)
+          (@Set.range.{u_1, u_2 + 1} V I b))
+        x) :
+  @Exists.{u_1 + 1} (@SimpleGraph.Subgraph.{u_1} V G) fun (M : @SimpleGraph.Subgraph.{u_1} V G) =>
+    @SimpleGraph.Subgraph.IsPerfectMatching.{u_1} V G M
+'Proof37.perfect_of_pairs' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.extend_pairs.{u_1, u_2} {V : Type u_1} {I : Type u_2} {G : SimpleGraph.{u_1} V} {a b : I → V}
+  (ha : @Function.Injective.{u_2 + 1, u_1 + 1} I V a) (hb : @Function.Injective.{u_2 + 1, u_1 + 1} I V b)
+  (hd : ∀ (i j : I), @Ne.{u_1 + 1} V (a i) (b j)) (he : ∀ (i : I), @SimpleGraph.Adj.{u_1} V G (a i) (b i)) :
+  @Exists.{u_1 + 1}
+    (@SimpleGraph.Subgraph.{u_1}
+      (Sum.{u_1, u_1} V
+        (@Set.Elem.{u_1} V
+          (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V)
+            (@Union.union.{u_1} (Set.{u_1} V) (@Set.instUnion.{u_1} V) (@Set.range.{u_1, u_2 + 1} V I a)
+              (@Set.range.{u_1, u_2 + 1} V I b)))))
+      (@Proof37.pad.{u_1, u_1} V G
+        (@Set.Elem.{u_1} V
+          (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V)
+            (@Union.union.{u_1} (Set.{u_1} V) (@Set.instUnion.{u_1} V) (@Set.range.{u_1, u_2 + 1} V I a)
+              (@Set.range.{u_1, u_2 + 1} V I b))))))
+    fun
+      (M :
+        @SimpleGraph.Subgraph.{u_1}
+          (Sum.{u_1, u_1} V
+            (@Set.Elem.{u_1} V
+              (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V)
+                (@Union.union.{u_1} (Set.{u_1} V) (@Set.instUnion.{u_1} V) (@Set.range.{u_1, u_2 + 1} V I a)
+                  (@Set.range.{u_1, u_2 + 1} V I b)))))
+          (@Proof37.pad.{u_1, u_1} V G
+            (@Set.Elem.{u_1} V
+              (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V)
+                (@Union.union.{u_1} (Set.{u_1} V) (@Set.instUnion.{u_1} V) (@Set.range.{u_1, u_2 + 1} V I a)
+                  (@Set.range.{u_1, u_2 + 1} V I b)))))) =>
+    @SimpleGraph.Subgraph.IsPerfectMatching.{u_1}
+      (Sum.{u_1, u_1} V
+        (@Set.Elem.{u_1} V
+          (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V)
+            (@Union.union.{u_1} (Set.{u_1} V) (@Set.instUnion.{u_1} V) (@Set.range.{u_1, u_2 + 1} V I a)
+              (@Set.range.{u_1, u_2 + 1} V I b)))))
+      (@Proof37.pad.{u_1, u_1} V G
+        (@Set.Elem.{u_1} V
+          (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V)
+            (@Union.union.{u_1} (Set.{u_1} V) (@Set.instUnion.{u_1} V) (@Set.range.{u_1, u_2 + 1} V I a)
+              (@Set.range.{u_1, u_2 + 1} V I b)))))
+      M
+'Proof37.extend_pairs' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Matching.odd_bound.{u_1} {V : Type u_1} {G : SimpleGraph.{u_1} V} {m : Nat} [Finite.{u_1 + 1} V]
+  (h : @Proof37.Matching.{u_1} V G m) (U : Set.{u_1} V) :
+  @LE.le.{0} Nat instLENat
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Proof37.oddCount.{u_1} V G U)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (Nat.card.{u_1} V) (@Set.ncard.{u_1} V U))
+'Proof37.Matching.odd_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.oriented.{u_1, u_3} {V : Type u_1} {D : Type u_3} [Finite.{u_1 + 1} V] {G : SimpleGraph.{u_1} V}
+  (M : @SimpleGraph.Subgraph.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D)) :
+  Set.{u_1} (Prod.{u_1, u_1} V V)
+'Proof37.oriented' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.left_inj.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph.{u_1} V} [Finite.{u_1 + 1} V]
+  {M : @SimpleGraph.Subgraph.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D)}
+  (h : @SimpleGraph.Subgraph.IsMatching.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D) M) :
+  @Function.Injective.{u_1 + 1, u_1 + 1}
+    (@Set.Elem.{u_1} (Prod.{u_1, u_1} V V) (@Proof37.oriented.{u_1, u_3} V D inst✝ G M)) V
+    fun (e : @Set.Elem.{u_1} (Prod.{u_1, u_1} V V) (@Proof37.oriented.{u_1, u_3} V D inst✝ G M)) =>
+    @Prod.fst.{u_1, u_1} V V
+      (@Subtype.val.{u_1 + 1} (Prod.{u_1, u_1} V V)
+        (fun (x : Prod.{u_1, u_1} V V) =>
+          @Membership.mem.{u_1, u_1} (Prod.{u_1, u_1} V V) (Set.{u_1} (Prod.{u_1, u_1} V V))
+            (@Set.instMembership.{u_1} (Prod.{u_1, u_1} V V)) (@Proof37.oriented.{u_1, u_3} V D inst✝ G M) x)
+        e)
+'Proof37.left_inj' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.right_inj.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph.{u_1} V} [Finite.{u_1 + 1} V]
+  {M : @SimpleGraph.Subgraph.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D)}
+  (h : @SimpleGraph.Subgraph.IsMatching.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D) M) :
+  @Function.Injective.{u_1 + 1, u_1 + 1}
+    (@Set.Elem.{u_1} (Prod.{u_1, u_1} V V) (@Proof37.oriented.{u_1, u_3} V D inst✝ G M)) V
+    fun (e : @Set.Elem.{u_1} (Prod.{u_1, u_1} V V) (@Proof37.oriented.{u_1, u_3} V D inst✝ G M)) =>
+    @Prod.snd.{u_1, u_1} V V
+      (@Subtype.val.{u_1 + 1} (Prod.{u_1, u_1} V V)
+        (fun (x : Prod.{u_1, u_1} V V) =>
+          @Membership.mem.{u_1, u_1} (Prod.{u_1, u_1} V V) (Set.{u_1} (Prod.{u_1, u_1} V V))
+            (@Set.instMembership.{u_1} (Prod.{u_1, u_1} V V)) (@Proof37.oriented.{u_1, u_3} V D inst✝ G M) x)
+        e)
+'Proof37.right_inj' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.separated.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph.{u_1} V} [Finite.{u_1 + 1} V]
+  {M : @SimpleGraph.Subgraph.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D)}
+  (h : @SimpleGraph.Subgraph.IsMatching.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D) M)
+  (x y : @Set.Elem.{u_1} (Prod.{u_1, u_1} V V) (@Proof37.oriented.{u_1, u_3} V D inst✝ G M)) :
+  @Ne.{u_1 + 1} V
+    (@Prod.fst.{u_1, u_1} V V
+      (@Subtype.val.{u_1 + 1} (Prod.{u_1, u_1} V V)
+        (fun (x : Prod.{u_1, u_1} V V) =>
+          @Membership.mem.{u_1, u_1} (Prod.{u_1, u_1} V V) (Set.{u_1} (Prod.{u_1, u_1} V V))
+            (@Set.instMembership.{u_1} (Prod.{u_1, u_1} V V)) (@Proof37.oriented.{u_1, u_3} V D inst✝ G M) x)
+        x))
+    (@Prod.snd.{u_1, u_1} V V
+      (@Subtype.val.{u_1 + 1} (Prod.{u_1, u_1} V V)
+        (fun (x : Prod.{u_1, u_1} V V) =>
+          @Membership.mem.{u_1, u_1} (Prod.{u_1, u_1} V V) (Set.{u_1} (Prod.{u_1, u_1} V V))
+            (@Set.instMembership.{u_1} (Prod.{u_1, u_1} V V)) (@Proof37.oriented.{u_1, u_3} V D inst✝ G M) x)
+        y))
+'Proof37.separated' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.used.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph.{u_1} V} [Finite.{u_1 + 1} V]
+  (M : @SimpleGraph.Subgraph.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D)) : Set.{u_1} V
+'Proof37.used' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.used_of_pair.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph.{u_1} V} [Finite.{u_1 + 1} V]
+  {M : @SimpleGraph.Subgraph.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D)} {x y : V}
+  (he :
+    @SimpleGraph.Subgraph.Adj.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D) M
+      (@Sum.inl.{u_1, u_3} V D x) (@Sum.inl.{u_1, u_3} V D y)) :
+  @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V) (@Proof37.used.{u_1, u_3} V D G inst✝ M) x
+'Proof37.used_of_pair' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.outside_partner.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph.{u_1} V} [Finite.{u_1 + 1} V]
+  {M : @SimpleGraph.Subgraph.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D)}
+  (h : @SimpleGraph.Subgraph.IsPerfectMatching.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D) M)
+  (x :
+    @Set.Elem.{u_1} V
+      (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) (@Proof37.used.{u_1, u_3} V D G inst✝ M))) :
+  @Exists.{u_3 + 1} D fun (d : D) =>
+    @SimpleGraph.Subgraph.Adj.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D) M
+      (@Sum.inl.{u_1, u_3} V D
+        (@Subtype.val.{u_1 + 1} V
+          (fun (x : V) =>
+            @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+              (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) (@Proof37.used.{u_1, u_3} V D G inst✝ M)) x)
+          x))
+      (@Sum.inr.{u_1, u_3} V D d)
+'Proof37.outside_partner' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.outside_bound.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph.{u_1} V} [Finite.{u_1 + 1} V]
+  {M : @SimpleGraph.Subgraph.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D)} [Finite.{u_3 + 1} D]
+  (h : @SimpleGraph.Subgraph.IsPerfectMatching.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D) M) :
+  @LE.le.{0} Nat instLENat
+    (@Set.ncard.{u_1} V
+      (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) (@Proof37.used.{u_1, u_3} V D G inst✝ M)))
+    (Nat.card.{u_3} D)
+'Proof37.outside_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.recover_pairs.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph.{u_1} V} {m : Nat} [Finite.{u_1 + 1} V]
+  {M : @SimpleGraph.Subgraph.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D)} [Finite.{u_3 + 1} D]
+  (h : @SimpleGraph.Subgraph.IsPerfectMatching.{max u_1 u_3} (Sum.{u_1, u_3} V D) (@Proof37.pad.{u_1, u_3} V G D) M)
+  (hs :
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+        (Nat.card.{u_3} D))
+      (Nat.card.{u_1} V)) :
+  @Proof37.Matching.{u_1} V G m
+'Proof37.recover_pairs' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Proof37.Colour.red : Proof37.Colour
+'Proof37.Colour.red' does not depend on any axioms
+Proof37.Colour.green : Proof37.Colour
+'Proof37.Colour.green' does not depend on any axioms
+Proof37.Colour.blue : Proof37.Colour
+'Proof37.Colour.blue' does not depend on any axioms
+Proof37.Painting.col.{u_2} {V : Type u_2} (self : Proof37.Painting.{u_2} V) : V → V → Proof37.Colour
+'Proof37.Painting.col' does not depend on any axioms
+Proof37.Painting.symm.{u_2} {V : Type u_2} (self : Proof37.Painting.{u_2} V) (x y : V) :
+  @Eq.{1} Proof37.Colour (@Proof37.Painting.col.{u_2} V self x y) (@Proof37.Painting.col.{u_2} V self y x)
+'Proof37.Painting.symm' does not depend on any axioms
+StarMatchingPaw : Prop
+'StarMatchingPaw' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def StarMatchingPaw : Prop :=
+∀ (t m : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) t →
+    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) m →
+      @IsLeast.{0} Nat instLENat
+        (@Set.ofPred.{0} Nat fun (n : Nat) =>
+          And (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n)
+            (∀
+              (f :
+                @Set.Elem.{0} (Sym2.{0} (Fin n))
+                    (@SimpleGraph.edgeSet.{0} (Fin n)
+                      (@Top.top.{0} (SimpleGraph.{0} (Fin n))
+                        (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin n))
+                          (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin n))
+                            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} (Fin n))
+                              (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin n))))))) →
+                  Proof37.Colour),
+              have E : (k : Proof37.Colour) → (x y : Fin n) → Prop := fun (k : Proof37.Colour) (x y : Fin n) =>
+                @Exists.{0}
+                  (@Membership.mem.{0, 0} (Sym2.{0} (Fin n)) (Set.{0} (Sym2.{0} (Fin n)))
+                    (@Set.instMembership.{0} (Sym2.{0} (Fin n)))
+                    (@SimpleGraph.edgeSet.{0} (Fin n)
+                      (@Top.top.{0} (SimpleGraph.{0} (Fin n))
+                        (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin n))
+                          (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin n))
+                            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} (Fin n))
+                              (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin n)))))))
+                    (@Sym2.mk.{0} (Fin n) x y))
+                  fun
+                    (p :
+                      @Membership.mem.{0, 0} (Sym2.{0} (Fin n)) (Set.{0} (Sym2.{0} (Fin n)))
+                        (@Set.instMembership.{0} (Sym2.{0} (Fin n)))
+                        (@SimpleGraph.edgeSet.{0} (Fin n)
+                          (@Top.top.{0} (SimpleGraph.{0} (Fin n))
+                            (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin n))
+                              (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin n))
+                                (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} (Fin n))
+                                  (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin n)))))))
+                        (@Sym2.mk.{0} (Fin n) x y)) =>
+                  @Eq.{1} Proof37.Colour
+                    (f
+                      (@Subtype.mk.{1} (Sym2.{0} (Fin n))
+                        (fun (x : Sym2.{0} (Fin n)) =>
+                          @Membership.mem.{0, 0} (Sym2.{0} (Fin n)) (Set.{0} (Sym2.{0} (Fin n)))
+                            (@Set.instMembership.{0} (Sym2.{0} (Fin n)))
+                            (@SimpleGraph.edgeSet.{0} (Fin n)
+                              (@Top.top.{0} (SimpleGraph.{0} (Fin n))
+                                (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin n))
+                                  (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin n))
+                                    (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0}
+                                      (SimpleGraph.{0} (Fin n))
+                                      (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin n)))))))
+                            x)
+                        (@Sym2.mk.{0} (Fin n) x y) p))
+                    k;
+              Or
+                (@Exists.{1} (Fin n) fun (u : Fin n) =>
+                  @Exists.{1} (Function.Embedding.{1, 1} (Fin t) (Fin n))
+                    fun (l : Function.Embedding.{1, 1} (Fin t) (Fin n)) =>
+                    ∀ (i : Fin t),
+                      E Proof37.Colour.red u
+                        (@DFunLike.coe.{1, 1, 1} (Function.Embedding.{1, 1} (Fin t) (Fin n)) (Fin t)
+                          (fun (x : Fin t) => Fin n) (@Function.instFunLikeEmbedding.{1, 1} (Fin t) (Fin n)) l i))
+                (Or
+                  (@Exists.{1} (Function.Embedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin n))
+                    fun (l : Function.Embedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin n)) =>
+                    ∀ (i : Fin m),
+                      E Proof37.Colour.green
+                        (@DFunLike.coe.{1, 1, 1} (Function.Embedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin n))
+                          (Prod.{0, 0} (Fin m) Bool) (fun (x : Prod.{0, 0} (Fin m) Bool) => Fin n)
+                          (@Function.instFunLikeEmbedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin n)) l
+                          (@Prod.mk.{0, 0} (Fin m) Bool i Bool.false))
+                        (@DFunLike.coe.{1, 1, 1} (Function.Embedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin n))
+                          (Prod.{0, 0} (Fin m) Bool) (fun (x : Prod.{0, 0} (Fin m) Bool) => Fin n)
+                          (@Function.instFunLikeEmbedding.{1, 1} (Prod.{0, 0} (Fin m) Bool) (Fin n)) l
+                          (@Prod.mk.{0, 0} (Fin m) Bool i Bool.true)))
+                  (@Exists.{1} (Fin n) fun (a : Fin n) =>
+                    @Exists.{1} (Fin n) fun (b : Fin n) =>
+                      @Exists.{1} (Fin n) fun (c : Fin n) =>
+                        @Exists.{1} (Fin n) fun (d : Fin n) =>
+                          And (@Ne.{1} (Fin n) a b)
+                            (And (@Ne.{1} (Fin n) a c)
+                              (And (@Ne.{1} (Fin n) a d)
+                                (And (@Ne.{1} (Fin n) b c)
+                                  (And (@Ne.{1} (Fin n) b d)
+                                    (And (@Ne.{1} (Fin n) c d)
+                                      (And (E Proof37.Colour.blue a b)
+                                        (And (E Proof37.Colour.blue a c)
+                                          (And (E Proof37.Colour.blue b c) (E Proof37.Colour.blue a d)))))))))))))
+        (@Max.max.{0} Nat Nat.instMax
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+            t)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t)
+            m))
