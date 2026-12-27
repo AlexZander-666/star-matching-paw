@@ -1,0 +1,409 @@
+Proof37.no_perfect_pad.{u_1, u_2} {V : Type u_1} [Finite V] {G : SimpleGraph V} {m : ℕ} {D : Type u_2} [Finite D]
+  (h : ¬Proof37.Matching G m) (hs : 2 * m + Nat.card D ≤ Nat.card V) (M : (Proof37.pad G D).Subgraph) :
+  ¬M.IsPerfectMatching
+'Proof37.no_perfect_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.witness_large.{u_1} {V : Type u_1} [Finite V] {G : SimpleGraph V} {m : ℕ} (h : ¬Proof37.Matching G m)
+  (hs : 2 * m ≤ Nat.card V) : ∃ U, Nat.card V + U.ncard + 2 ≤ Proof37.oddCount G U + 2 * m
+'Proof37.witness_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.witness_small.{u_1} {V : Type u_1} [Finite V] {m : ℕ} (G : SimpleGraph V) (hs : Nat.card V < 2 * m) :
+  ∃ U, Nat.card V + U.ncard + 2 ≤ Proof37.oddCount G U + 2 * m
+'Proof37.witness_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.witness.{u_1} {V : Type u_1} [Finite V] {G : SimpleGraph V} {m : ℕ} (h : ¬Proof37.Matching G m) :
+  ∃ U, Nat.card V + U.ncard + 2 ≤ Proof37.oddCount G U + 2 * m
+'Proof37.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.zero_matching.{u_1} {V : Type u_1} (G : SimpleGraph V) : Proof37.Matching G 0
+'Proof37.zero_matching' does not depend on any axioms
+Proof37.greatest_matching.{u_1} {V : Type u_1} [Finite V] (G : SimpleGraph V) :
+  ∃ ν, IsGreatest {r | Proof37.Matching G r} ν
+'Proof37.greatest_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.tutte_berge.{u_1} {V : Type u_1} [Finite V] (G : SimpleGraph V) :
+  ∃ ν,
+    IsGreatest {r | Proof37.Matching G r} ν ∧
+      (∃ U, Proof37.oddCount G U + 2 * ν = Nat.card V + U.ncard) ∧
+        ∀ (U : Set V), Proof37.oddCount G U + 2 * ν ≤ Nat.card V + U.ncard
+'Proof37.tutte_berge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Painting.reds.{u_1} {V : Type u_1} (P : Proof37.Painting V) (x : V) : Set V
+'Proof37.Painting.reds' does not depend on any axioms
+Proof37.Painting.red_bound.{u_1} {V : Type u_1} {t : ℕ} {P : Proof37.Painting V} [Finite V] (h : ¬P.Star t) (x : V) :
+  (P.reds x).ncard < t
+'Proof37.Painting.red_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Painting.cross_blue.{u_1} {V : Type u_1} {P : Proof37.Painting V}
+  {a : (P.graph Proof37.Colour.green).ConnectedComponent} {x y : V} (hx : x ∈ a.supp) (hy : y ∉ a.supp)
+  (hr : y ∉ P.reds x) : (P.graph Proof37.Colour.blue).Adj x y
+'Proof37.Painting.cross_blue' depends on axioms: [propext, Quot.sound]
+Proof37.Painting.finish_paw.{u_1} {V : Type u_1} {t : ℕ} {P : Proof37.Painting V} [Finite V] (ht : 4 ≤ t)
+  (h : ¬P.Star t) {a b : (P.graph Proof37.Colour.green).ConnectedComponent} {x y : V} (hx : x ∈ a.supp)
+  (hy : y ∈ b.supp) (he : (P.graph Proof37.Colour.blue).Adj x y) (hT : 2 * t ≤ (Proof37.outside a b).ncard + 1) : P.Paw
+'Proof37.Painting.finish_paw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Painting.structural.{u_1} {V : Type u_1} {t : ℕ} {P : Proof37.Painting V} [Finite V] (ht : 4 ≤ t)
+  (h : ¬P.Star t) (hk : t + 2 ≤ Nat.card (P.graph Proof37.Colour.green).ConnectedComponent)
+  (hn : 4 * t + 2 ≤ Nat.card V + Nat.card (P.graph Proof37.Colour.green).ConnectedComponent) : P.Paw
+'Proof37.Painting.structural' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Painting.pull.{u_1, u_2} {V : Type u_1} {W : Type u_2} (P : Proof37.Painting V) (f : W → V) : Proof37.Painting W
+'Proof37.Painting.pull' does not depend on any axioms
+Proof37.Painting.lift_adj.{u_1, u_2} {V : Type u_1} {W : Type u_2} {P : Proof37.Painting V} {f : W → V}
+  (hf : Function.Injective f) {c : Proof37.Colour} {x y : W} (h : ((P.pull f).graph c).Adj x y) :
+  (P.graph c).Adj (f x) (f y)
+'Proof37.Painting.lift_adj' does not depend on any axioms
+Proof37.Painting.lift_star.{u_1, u_2} {V : Type u_1} {W : Type u_2} {t : ℕ} {P : Proof37.Painting V} {f : W → V}
+  (hf : Function.Injective f) (h : (P.pull f).Star t) : P.Star t
+'Proof37.Painting.lift_star' does not depend on any axioms
+Proof37.Painting.lift_paw.{u_1, u_2} {V : Type u_1} {W : Type u_2} {P : Proof37.Painting V} {f : W → V}
+  (hf : Function.Injective f) (h : (P.pull f).Paw) : P.Paw
+'Proof37.Painting.lift_paw' does not depend on any axioms
+Proof37.Painting.lift_match.{u_1, u_2} {V : Type u_1} {W : Type u_2} {m : ℕ} {P : Proof37.Painting V} {f : W → V}
+  (hf : Function.Injective f) (h : Proof37.Matching ((P.pull f).graph Proof37.Colour.green) m) :
+  Proof37.Matching (P.graph Proof37.Colour.green) m
+'Proof37.Painting.lift_match' does not depend on any axioms
+Proof37.Painting.lift_hit.{u_1, u_2} {V : Type u_1} {W : Type u_2} {t m : ℕ} {P : Proof37.Painting V} {f : W → V}
+  (hf : Function.Injective f) (h : (P.pull f).Hit t m) : P.Hit t m
+'Proof37.Painting.lift_hit' does not depend on any axioms
+Proof37.Painting.rest_graph.{u_1} {V : Type u_1} (P : Proof37.Painting V) (c : Proof37.Colour) (U : Set V) :
+  (P.pull Subtype.val).graph c = Proof37.Rest (P.graph c) U
+'Proof37.Painting.rest_graph' depends on axioms: [propext, Quot.sound]
+Proof37.Painting.truncate.{u_1} {V : Type u_1} {m : ℕ} {G : SimpleGraph V} {r : ℕ} (h : Proof37.Matching G r)
+  (hle : m ≤ r) : Proof37.Matching G m
+'Proof37.Painting.truncate' does not depend on any axioms
+Proof37.Painting.same_witness.{u_1} {V : Type u_1} {m : ℕ} {P : Proof37.Painting V} [Finite V]
+  (h : ¬Proof37.Matching (P.graph Proof37.Colour.green) m) :
+  ∃ U, Nat.card V + U.ncard + 2 ≤ Proof37.oddCount (P.graph Proof37.Colour.green) U + 2 * m
+'Proof37.Painting.same_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Painting.upper.{u_1} {V : Type u_1} {t m : ℕ} [Finite V] (P : Proof37.Painting V) (ht : 4 ≤ t)
+  (hN : Proof37.bound t m ≤ Nat.card V) : P.Hit t m
+'Proof37.Painting.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.count_by_labels.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Finite I] (G : SimpleGraph V)
+  (label : V → I) (h : ∀ (x y : V), label x = label y → x = y ∨ G.Adj x y) : Nat.card G.ConnectedComponent ≤ Nat.card I
+'Proof37.Calibration.count_by_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.labelA (t m : ℕ) : Proof37.First t m → Fin t ⊕ Unit
+'Proof37.Calibration.labelA' does not depend on any axioms
+Proof37.Calibration.GA (t m : ℕ) : SimpleGraph (Proof37.First t m)
+'Proof37.Calibration.GA' depends on axioms: [propext]
+Proof37.Calibration.GB (t m : ℕ) : SimpleGraph (Proof37.Second t m)
+'Proof37.Calibration.GB' depends on axioms: [propext]
+Proof37.Calibration.same_label {t m : ℕ} (x y : Proof37.First t m)
+  (h : Proof37.Calibration.labelA t m x = Proof37.Calibration.labelA t m y) :
+  x = y ∨ (Proof37.Calibration.GA t m).Adj x y
+'Proof37.Calibration.same_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.first_count {t m : ℕ} (U : Set (Proof37.First t m)) :
+  Nat.card (Proof37.Rest (Proof37.Calibration.GA t m) U).ConnectedComponent ≤ t + 1
+'Proof37.Calibration.first_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.first_calibration {m : ℕ} (t : ℕ) (hm : 3 ≤ m) :
+  IsGreatest {r | Proof37.Matching (Proof37.Calibration.GA t m) r} (m - 1) ∧
+    Proof37.oddCount (Proof37.Calibration.GA t m) ∅ = t + 1 ∧
+      Nat.card (Proof37.Rest (Proof37.Calibration.GA t m) ∅).ConnectedComponent = t + 1 ∧
+        Proof37.oddCount (Proof37.Calibration.GA t m) ∅ + 2 * (m - 1) = Nat.card (Proof37.First t m)
+'Proof37.Calibration.first_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.components_le.{u_1} {V : Type u_1} [Finite V] (G : SimpleGraph V) :
+  Nat.card G.ConnectedComponent ≤ Nat.card V
+'Proof37.Calibration.components_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.odd_le.{u_1} {V : Type u_1} [Finite V] (G : SimpleGraph V) : G.oddComponents.ncard ≤ Nat.card V
+'Proof37.Calibration.odd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.singleton_support.{u_1} {V : Type u_1} (x : V) : (⊥.connectedComponentMk x).supp = {x}
+'Proof37.Calibration.singleton_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.bottom_odd.{u_1} {V : Type u_1} [Finite V] : ⊥.oddComponents.ncard = Nat.card V
+'Proof37.Calibration.bottom_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.extras (t m : ℕ) : Set (Proof37.Second t m)
+'Proof37.Calibration.extras' does not depend on any axioms
+Proof37.Calibration.extras_card (t m : ℕ) : (Proof37.Calibration.extras t m).ncard = m - 1
+'Proof37.Calibration.extras_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.touch {t m : ℕ} {x y : Proof37.Second t m} (h : (Proof37.Calibration.GB t m).Adj x y) :
+  x ∈ Proof37.Calibration.extras t m ∨ y ∈ Proof37.Calibration.extras t m
+'Proof37.Calibration.touch' depends on axioms: [propext]
+Proof37.Calibration.after_extras (t m : ℕ) :
+  Proof37.Rest (Proof37.Calibration.GB t m) (Proof37.Calibration.extras t m) = ⊥
+'Proof37.Calibration.after_extras' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.order_rest.{u_1} {V : Type u_1} [Finite V] (U : Set V) : Nat.card ↑Uᶜ + U.ncard = Nat.card V
+'Proof37.Calibration.order_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.second_count (t m : ℕ) :
+  Proof37.oddCount (Proof37.Calibration.GB t m) (Proof37.Calibration.extras t m) = 2 * t
+'Proof37.Calibration.second_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.small_match {t m : ℕ} (hs : m - 1 ≤ 2 * t) : Proof37.Matching (Proof37.Calibration.GB t m) (m - 1)
+'Proof37.Calibration.small_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.second_small {t m : ℕ} (ht : m - 1 ≤ 2 * t) (hm : 3 ≤ m) :
+  IsGreatest {r | Proof37.Matching (Proof37.Calibration.GB t m) r} (m - 1) ∧
+    Proof37.oddCount (Proof37.Calibration.GB t m) (Proof37.Calibration.extras t m) = 2 * t ∧
+      Proof37.oddCount (Proof37.Calibration.GB t m) (Proof37.Calibration.extras t m) + 2 * (m - 1) =
+        Nat.card (Proof37.Second t m) + (Proof37.Calibration.extras t m).ncard
+'Proof37.Calibration.second_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.universal_extra {t m : ℕ} {x : Proof37.Second t m} (hx : x ∈ Proof37.Calibration.extras t m)
+  (y : Proof37.Second t m) (hne : x ≠ y) : (Proof37.Calibration.GB t m).Adj x y
+'Proof37.Calibration.universal_extra' depends on axioms: [propext]
+Proof37.Calibration.one_odd {t m : ℕ} {U : Set (Proof37.Second t m)} (h : ¬Proof37.Calibration.extras t m ⊆ U) :
+  Proof37.oddCount (Proof37.Calibration.GB t m) U ≤ 1
+'Proof37.Calibration.one_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Calibration.second_large {t m : ℕ} (h : 2 * t < m - 1) :
+  IsGreatest {r | Proof37.Matching (Proof37.Calibration.GB t m) r} (Nat.card (Proof37.Second t m) / 2) ∧
+    Proof37.oddCount (Proof37.Calibration.GB t m) ∅ = Nat.card (Proof37.Second t m) % 2 ∧
+      Proof37.oddCount (Proof37.Calibration.GB t m) ∅ + 2 * (Nat.card (Proof37.Second t m) / 2) =
+        Nat.card (Proof37.Second t m)
+'Proof37.Calibration.second_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.exists_outside.{u_1} {I : Type u_1} [Finite I] {S : Set I} (h : S.ncard < Nat.card I) : ∃ i, i ∉ S
+'Proof37.exists_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.min_object.{u_1} {I : Type u_1} [Finite I] (f : I → ℕ) (h : 0 < Nat.card I) : ∃ a, ∀ (i : I), f a ≤ f i
+'Proof37.min_object' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.max_other.{u_1} {I : Type u_1} [Finite I] (f : I → ℕ) (a : I) (h : 1 < Nat.card I) :
+  ∃ c, c ≠ a ∧ ∀ (i : I), i ≠ a → f i ≤ f c
+'Proof37.max_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.fourth.{u_1} {I : Type u_1} [Finite I] {a b c : I} (h : 4 ≤ Nat.card I) : ∃ d, d ≠ a ∧ d ≠ b ∧ d ≠ c
+'Proof37.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.count_complement.{u_2} {V : Type u_2} [Finite V] (G : SimpleGraph V) (T : Set V) (S : Set G.ConnectedComponent)
+  (h : ∀ x ∈ T, G.connectedComponentMk x ∈ S) : Nat.card G.ConnectedComponent ≤ Tᶜ.ncard + S.ncard
+'Proof37.count_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.outside.{u_2} {V : Type u_2} {G : SimpleGraph V} (a b : G.ConnectedComponent) : Set V
+'Proof37.outside' does not depend on any axioms
+Proof37.first_bound.{u_2} {V : Type u_2} [Finite V] {G : SimpleGraph V} (a c : G.ConnectedComponent) :
+  Nat.card G.ConnectedComponent ≤ (Proof37.outside a c).ncard + 2
+'Proof37.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.four_bound.{u_2} {V : Type u_2} [Finite V] {G : SimpleGraph V} {a b c d : G.ConnectedComponent} (hab : a ≠ b)
+  (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) :
+  Nat.card G.ConnectedComponent + a.supp.ncard + b.supp.ncard + c.supp.ncard + d.supp.ncard ≤ Nat.card V + 4
+'Proof37.four_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.choose_components.{u_2} {V : Type u_2} [Finite V] (G : SimpleGraph V) {t : ℕ} (ht : 4 ≤ t)
+  (hk : t + 2 ≤ Nat.card G.ConnectedComponent) (hn : 4 * t + 2 ≤ Nat.card V + Nat.card G.ConnectedComponent) :
+  ∃ a c,
+    a ≠ c ∧
+      t ≤ (Proof37.outside a c).ncard ∧
+        ∀ (b : G.ConnectedComponent), b ≠ a → b ≠ c → 2 * t ≤ (Proof37.outside a b).ncard + 1
+'Proof37.choose_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.statement (t m : ℕ) (ht : 4 ≤ t) (hm : 3 ≤ m) :
+  IsLeast
+    {N |
+      0 < N ∧
+        ∀ (c : ↑⊤.edgeSet → Proof37.Colour),
+          have edge := fun k x y => ∃ (h : s(x, y) ∈ ⊤.edgeSet), c ⟨s(x, y), h⟩ = k;
+          (∃ x l, ∀ (i : Fin t), edge Proof37.Colour.red x (l i)) ∨
+            (∃ e, ∀ (i : Fin m), edge Proof37.Colour.green (e (i, Bool.false)) (e (i, Bool.true))) ∨
+              ∃ x y z w,
+                x ≠ y ∧
+                  x ≠ z ∧
+                    x ≠ w ∧
+                      y ≠ z ∧
+                        y ≠ w ∧
+                          z ≠ w ∧
+                            edge Proof37.Colour.blue x y ∧
+                              edge Proof37.Colour.blue x z ∧
+                                edge Proof37.Colour.blue y z ∧ edge Proof37.Colour.blue x w}
+    (Max.max (2 * m + t) (2 * t + m))
+'Proof37.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Matching.{u_1} {V : Type u_1} (G : SimpleGraph V) (m : ℕ) : Prop
+'Proof37.Matching' does not depend on any axioms
+Proof37.Rest.{u_1} {V : Type u_1} (G : SimpleGraph V) (U : Set V) : SimpleGraph ↑Uᶜ
+'Proof37.Rest' depends on axioms: [propext, Quot.sound]
+Proof37.oddCount.{u_1} {V : Type u_1} (G : SimpleGraph V) (U : Set V) : ℕ
+'Proof37.oddCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Colour : Type
+'Proof37.Colour' does not depend on any axioms
+Proof37.Painting.{u_2} (V : Type u_2) : Type u_2
+'Proof37.Painting' does not depend on any axioms
+Proof37.Painting.graph.{u_1} {V : Type u_1} (P : Proof37.Painting V) (c : Proof37.Colour) : SimpleGraph V
+'Proof37.Painting.graph' does not depend on any axioms
+Proof37.Painting.Star.{u_1} {V : Type u_1} (P : Proof37.Painting V) (t : ℕ) : Prop
+'Proof37.Painting.Star' does not depend on any axioms
+Proof37.Painting.Paw.{u_1} {V : Type u_1} (P : Proof37.Painting V) : Prop
+'Proof37.Painting.Paw' does not depend on any axioms
+Proof37.Painting.Hit.{u_1} {V : Type u_1} (P : Proof37.Painting V) (t m : ℕ) : Prop
+'Proof37.Painting.Hit' does not depend on any axioms
+Proof37.Forces (t m N : ℕ) : Prop
+'Proof37.Forces' does not depend on any axioms
+Proof37.bound (t m : ℕ) : ℕ
+'Proof37.bound' does not depend on any axioms
+Proof37.threshold (t m N : ℕ) (ht : 4 ≤ t) (hm : 3 ≤ m) : Proof37.Forces t m N ↔ Max.max (2 * m + t) (2 * t + m) ≤ N
+'Proof37.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.exact_ramsey (t m : ℕ) (ht : 4 ≤ t) (hm : 3 ≤ m) :
+  IsLeast {N | Proof37.Forces t m N} (Max.max (2 * m + t) (2 * t + m))
+'Proof37.exact_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.First (t m : ℕ) : Type
+'Proof37.First' does not depend on any axioms
+Proof37.Second (t m : ℕ) : Type
+'Proof37.Second' does not depend on any axioms
+Proof37.first (t m : ℕ) : Proof37.Painting (Proof37.First t m)
+'Proof37.first' depends on axioms: [propext]
+Proof37.second (t m : ℕ) : Proof37.Painting (Proof37.Second t m)
+'Proof37.second' depends on axioms: [propext]
+Proof37.first_no_star {t m : ℕ} (ht : 4 ≤ t) : ¬(Proof37.first t m).Star t
+'Proof37.first_no_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.first_no_paw (t m : ℕ) : ¬(Proof37.first t m).Paw
+'Proof37.first_no_paw' depends on axioms: [propext]
+Proof37.first_no_matching {m : ℕ} (t : ℕ) (hm : 3 ≤ m) :
+  ¬Proof37.Matching ((Proof37.first t m).graph Proof37.Colour.green) m
+'Proof37.first_no_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.second_no_star {t m : ℕ} (ht : 4 ≤ t) : ¬(Proof37.second t m).Star t
+'Proof37.second_no_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.second_no_paw (t m : ℕ) : ¬(Proof37.second t m).Paw
+'Proof37.second_no_paw' depends on axioms: [propext]
+Proof37.second_no_matching {m : ℕ} (t : ℕ) (hm : 3 ≤ m) :
+  ¬Proof37.Matching ((Proof37.second t m).graph Proof37.Colour.green) m
+'Proof37.second_no_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.first_avoids {t m : ℕ} (ht : 4 ≤ t) (hm : 3 ≤ m) : ¬(Proof37.first t m).Hit t m
+'Proof37.first_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.second_avoids {t m : ℕ} (ht : 4 ≤ t) (hm : 3 ≤ m) : ¬(Proof37.second t m).Hit t m
+'Proof37.second_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.order_first (t m : ℕ) : Nat.card (Proof37.First t m) = t + (2 * m - 1)
+'Proof37.order_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.order_second (t m : ℕ) : Nat.card (Proof37.Second t m) = t + t + (m - 1)
+'Proof37.order_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.lower {t m : ℕ} (ht : 4 ≤ t) (hm : 3 ≤ m) {N : ℕ} (h : Proof37.Forces t m N) : Proof37.bound t m ≤ N
+'Proof37.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.no_paw.{u_1} {V : Type u_1} {P : Proof37.Painting V} (side : V → Bool)
+  (h : ∀ (x y : V), P.col x y = Proof37.Colour.blue → side x ≠ side y) : ¬P.Paw
+'Proof37.no_paw' does not depend on any axioms
+Proof37.no_star.{u_1} {V : Type u_1} {P : Proof37.Painting V} {t : ℕ} [Finite V]
+  (h : ∀ (x : V), ∃ S, S.ncard ≤ t ∧ x ∈ S ∧ ∀ (y : V), P.col x y = Proof37.Colour.red → y ∈ S) : ¬P.Star t
+'Proof37.no_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.no_match_inside.{u_1} {V : Type u_1} {P : Proof37.Painting V} {m : ℕ} [Finite V] (S : Set V)
+  (hs : S.ncard < 2 * m) (h : ∀ (x y : V), P.col x y = Proof37.Colour.green → x ∈ S ∧ y ∈ S) :
+  ¬Proof37.Matching (P.graph Proof37.Colour.green) m
+'Proof37.no_match_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.no_match_cover.{u_1} {V : Type u_1} {P : Proof37.Painting V} {m : ℕ} [Finite V] (S : Set V) (hs : S.ncard < m)
+  (h : ∀ (x y : V), P.col x y = Proof37.Colour.green → x ∈ S ∨ y ∈ S) :
+  ¬Proof37.Matching (P.graph Proof37.Colour.green) m
+'Proof37.no_match_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.not_forced.{u_1} {V : Type u_1} {t m : ℕ} [Finite V] {N : ℕ} (P : Proof37.Painting V) (h : ¬P.Hit t m)
+  (hc : N ≤ Nat.card V) : ¬Proof37.Forces t m N
+'Proof37.not_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.Edges.{u_2} (V : Type u_2) : Set (Sym2 V)
+'Proof37.Original.Edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.Has.{u_1} {V : Type u_1} (c : ↑(Proof37.Original.Edges V) → Proof37.Colour) (k : Proof37.Colour)
+  (x y : V) : Prop
+'Proof37.Original.Has' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.Wins.{u_1} {V : Type u_1} (c : ↑(Proof37.Original.Edges V) → Proof37.Colour) (t m : ℕ) : Prop
+'Proof37.Original.Wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.extend.{u_1} {V : Type u_1} (c : ↑(Proof37.Original.Edges V) → Proof37.Colour) (e : Sym2 V) :
+  Proof37.Colour
+'Proof37.Original.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.paint.{u_1} {V : Type u_1} (c : ↑(Proof37.Original.Edges V) → Proof37.Colour) : Proof37.Painting V
+'Proof37.Original.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.restrict.{u_1} {V : Type u_1} (P : Proof37.Painting V) (e : ↑(Proof37.Original.Edges V)) :
+  Proof37.Colour
+'Proof37.Original.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.is_edge.{u_1} {V : Type u_1} (x y : V) : s(x, y) ∈ ⊤.edgeSet ↔ x ≠ y
+'Proof37.Original.is_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.has_restrict.{u_1} {V : Type u_1} (P : Proof37.Painting V) (k : Proof37.Colour) (x y : V) :
+  Proof37.Original.Has (Proof37.Original.restrict P) k x y ↔ (P.graph k).Adj x y
+'Proof37.Original.has_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.has_paint.{u_1} {V : Type u_1} (c : ↑(Proof37.Original.Edges V) → Proof37.Colour) (k : Proof37.Colour)
+  (x y : V) : Proof37.Original.Has c k x y ↔ ((Proof37.Original.paint c).graph k).Adj x y
+'Proof37.Original.has_paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.pairs.{u_1} {V : Type u_1} {m : ℕ} {a b : Fin m → V} (ha : Function.Injective a)
+  (hb : Function.Injective b) (hd : ∀ (i j : Fin m), a i ≠ b j) : Fin m × Bool ↪ V
+'Proof37.Original.pairs' does not depend on any axioms
+Proof37.Original.match_iff.{u_1} {V : Type u_1} {m : ℕ} {c : ↑(Proof37.Original.Edges V) → Proof37.Colour}
+  {P : Proof37.Painting V} (h : ∀ (k : Proof37.Colour) (x y : V), Proof37.Original.Has c k x y ↔ (P.graph k).Adj x y) :
+  (∃ e, ∀ (i : Fin m), Proof37.Original.Has c Proof37.Colour.green (e (i, Bool.false)) (e (i, Bool.true))) ↔
+    Proof37.Matching (P.graph Proof37.Colour.green) m
+'Proof37.Original.match_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.wins_iff.{u_1} {V : Type u_1} {t m : ℕ} {c : ↑(Proof37.Original.Edges V) → Proof37.Colour}
+  {P : Proof37.Painting V} (h : ∀ (k : Proof37.Colour) (x y : V), Proof37.Original.Has c k x y ↔ (P.graph k).Adj x y) :
+  Proof37.Original.Wins c t m ↔ P.Hit t m
+'Proof37.Original.wins_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.forces_iff (t m N : ℕ) :
+  (0 < N ∧ ∀ (c : ↑(Proof37.Original.Edges (Fin N)) → Proof37.Colour), Proof37.Original.Wins c t m) ↔
+    Proof37.Forces t m N
+'Proof37.Original.forces_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Original.ramsey (t m : ℕ) (ht : 4 ≤ t) (hm : 3 ≤ m) :
+  IsLeast {N | 0 < N ∧ ∀ (c : ↑(Proof37.Original.Edges (Fin N)) → Proof37.Colour), Proof37.Original.Wins c t m}
+    (Max.max (2 * m + t) (2 * t + m))
+'Proof37.Original.ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.pad.{u_1, u_4} {V : Type u_1} (G : SimpleGraph V) (D : Type u_4) : SimpleGraph (V ⊕ D)
+'Proof37.pad' depends on axioms: [propext]
+Proof37.cut.{u_1, u_4} {V : Type u_1} (D : Type u_4) (U : Set V) : Set (V ⊕ D)
+'Proof37.cut' does not depend on any axioms
+Proof37.cut_eq.{u_1, u_3} {V : Type u_1} {D : Type u_3} {X : Set (V ⊕ D)} (h : ∀ (d : D), Sum.inr d ∈ X) :
+  X = Proof37.cut D (Sum.inl ⁻¹' X)
+'Proof37.cut_eq' depends on axioms: [propext, Quot.sound]
+Proof37.odd_iso.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W} (e : G ≃g H) :
+  G.oddComponents.ncard = H.oddComponents.ncard
+'Proof37.odd_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.LeftOver.{u_1} {V : Type u_1} (G : SimpleGraph V) (U : Set V) : Set V
+'Proof37.LeftOver' does not depend on any axioms
+Proof37.card_left.{u_1} {V : Type u_1} [Finite V] (G : SimpleGraph V) (U : Set V) :
+  Nat.card ↑(Proof37.LeftOver G U) + U.ncard = Nat.card V
+'Proof37.card_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.liftRest.{u_1, u_4} {V : Type u_1} (G : SimpleGraph V) (D : Type u_4) (U : Set V) :
+  ↑Uᶜ → ↑(Proof37.LeftOver (Proof37.pad G D) (Proof37.cut D U))
+'Proof37.liftRest' depends on axioms: [propext]
+Proof37.lift_bijective.{u_1, u_4} {V : Type u_1} (G : SimpleGraph V) (D : Type u_4) (U : Set V) :
+  Function.Bijective (Proof37.liftRest G D U)
+'Proof37.lift_bijective' depends on axioms: [propext]
+Proof37.restIso.{u_1, u_4} {V : Type u_1} (G : SimpleGraph V) (D : Type u_4) (U : Set V) :
+  Proof37.Rest G U ≃g (⊤.deleteVerts (Proof37.cut D U)).coe
+'Proof37.restIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.card_cut.{u_1, u_3} {V : Type u_1} {D : Type u_3} [Finite V] [Finite D] (G : SimpleGraph V) (U : Set V) :
+  (Proof37.cut D U).ncard = U.ncard + Nat.card D
+'Proof37.card_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.pad_right.{u_1, u_3} {V : Type u_1} {D : Type u_3} (G : SimpleGraph V) (d : D) (x : V ⊕ D) (h : Sum.inr d ≠ x) :
+  (Proof37.pad G D).Adj (Sum.inr d) x
+'Proof37.pad_right' depends on axioms: [propext]
+Proof37.gap_two.{u_1} {V : Type u_1} {G : SimpleGraph V} [Finite V] {X : Set V} (h : G.IsTutteViolator X)
+  (he : Even (Nat.card V)) : X.ncard + 2 ≤ (⊤.deleteVerts X).coe.oddComponents.ncard
+'Proof37.gap_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.at_most_one.{u_1} {V : Type u_1} {G : SimpleGraph V} [Finite V] (x : V) (h : ∀ (y : V), x ≠ y → G.Adj x y) :
+  G.oddComponents.ncard ≤ 1
+'Proof37.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.must_delete.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph V} [Finite V] [Finite D] {X : Set (V ⊕ D)}
+  (h : (Proof37.pad G D).IsTutteViolator X) (he : Even (Nat.card (V ⊕ D))) (d : D) : Sum.inr d ∈ X
+'Proof37.must_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.cut_count.{u_1, u_3} {V : Type u_1} {D : Type u_3} [Finite V] [Finite D] (G : SimpleGraph V) (U : Set V) :
+  (Proof37.pad G D).IsTutteViolator (Proof37.cut D U) ↔ U.ncard + Nat.card D < Proof37.oddCount G U
+'Proof37.cut_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.takeFin.{u_1} {V : Type u_1} {m : ℕ} [Finite V] (h : m ≤ Nat.card V) : Fin m ↪ V
+'Proof37.takeFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.pair_card.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Finite V] {a b : I → V} (ha : Function.Injective a)
+  (hb : Function.Injective b) (h : ∀ (i j : I), a i ≠ b j) : (Set.range a ∪ Set.range b).ncard = 2 * Nat.card I
+'Proof37.pair_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.fin_pair_card.{u_1} {V : Type u_1} {m : ℕ} [Finite V] {a b : Fin m → V} (ha : Function.Injective a)
+  (hb : Function.Injective b) (h : ∀ (i j : Fin m), a i ≠ b j) : (Set.range a ∪ Set.range b).ncard = 2 * m
+'Proof37.fin_pair_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Matching.size.{u_1} {V : Type u_1} {G : SimpleGraph V} {m : ℕ} [Finite V] (h : Proof37.Matching G m) :
+  2 * m ≤ Nat.card V
+'Proof37.Matching.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.perfect_of_pairs.{u_1, u_2} {V : Type u_1} {I : Type u_2} {G : SimpleGraph V} {a b : I → V}
+  (ha : Function.Injective a) (hb : Function.Injective b) (hd : ∀ (i j : I), a i ≠ b j)
+  (he : ∀ (i : I), G.Adj (a i) (b i)) (hc : ∀ (x : V), x ∈ Set.range a ∪ Set.range b) : ∃ M, M.IsPerfectMatching
+'Proof37.perfect_of_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.extend_pairs.{u_1, u_2} {V : Type u_1} {I : Type u_2} {G : SimpleGraph V} {a b : I → V}
+  (ha : Function.Injective a) (hb : Function.Injective b) (hd : ∀ (i j : I), a i ≠ b j)
+  (he : ∀ (i : I), G.Adj (a i) (b i)) : ∃ M, M.IsPerfectMatching
+'Proof37.extend_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Matching.odd_bound.{u_1} {V : Type u_1} {G : SimpleGraph V} {m : ℕ} [Finite V] (h : Proof37.Matching G m)
+  (U : Set V) : Proof37.oddCount G U + 2 * m ≤ Nat.card V + U.ncard
+'Proof37.Matching.odd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.oriented.{u_1, u_3} {V : Type u_1} {D : Type u_3} [Finite V] {G : SimpleGraph V}
+  (M : (Proof37.pad G D).Subgraph) : Set (V × V)
+'Proof37.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.left_inj.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph V} [Finite V]
+  {M : (Proof37.pad G D).Subgraph} (h : M.IsMatching) : Function.Injective fun e => (↑e).1
+'Proof37.left_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.right_inj.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph V} [Finite V]
+  {M : (Proof37.pad G D).Subgraph} (h : M.IsMatching) : Function.Injective fun e => (↑e).2
+'Proof37.right_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.separated.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph V} [Finite V]
+  {M : (Proof37.pad G D).Subgraph} (h : M.IsMatching) (x y : ↑(Proof37.oriented M)) : (↑x).1 ≠ (↑y).2
+'Proof37.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.used.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph V} [Finite V] (M : (Proof37.pad G D).Subgraph) :
+  Set V
+'Proof37.used' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.used_of_pair.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph V} [Finite V]
+  {M : (Proof37.pad G D).Subgraph} {x y : V} (he : M.Adj (Sum.inl x) (Sum.inl y)) : x ∈ Proof37.used M
+'Proof37.used_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.outside_partner.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph V} [Finite V]
+  {M : (Proof37.pad G D).Subgraph} (h : M.IsPerfectMatching) (x : ↑(Proof37.used M)ᶜ) :
+  ∃ d, M.Adj (Sum.inl ↑x) (Sum.inr d)
+'Proof37.outside_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.outside_bound.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph V} [Finite V]
+  {M : (Proof37.pad G D).Subgraph} [Finite D] (h : M.IsPerfectMatching) : (Proof37.used M)ᶜ.ncard ≤ Nat.card D
+'Proof37.outside_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.recover_pairs.{u_1, u_3} {V : Type u_1} {D : Type u_3} {G : SimpleGraph V} {m : ℕ} [Finite V]
+  {M : (Proof37.pad G D).Subgraph} [Finite D] (h : M.IsPerfectMatching) (hs : 2 * m + Nat.card D ≤ Nat.card V) :
+  Proof37.Matching G m
+'Proof37.recover_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof37.Colour.red : Proof37.Colour
+'Proof37.Colour.red' does not depend on any axioms
+Proof37.Colour.green : Proof37.Colour
+'Proof37.Colour.green' does not depend on any axioms
+Proof37.Colour.blue : Proof37.Colour
+'Proof37.Colour.blue' does not depend on any axioms
+Proof37.Painting.col.{u_2} {V : Type u_2} (self : Proof37.Painting V) : V → V → Proof37.Colour
+'Proof37.Painting.col' does not depend on any axioms
+Proof37.Painting.symm.{u_2} {V : Type u_2} (self : Proof37.Painting V) (x y : V) : self.col x y = self.col y x
+'Proof37.Painting.symm' does not depend on any axioms

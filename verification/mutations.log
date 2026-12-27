@@ -1,0 +1,8 @@
+unchanged accepted
+wrong_threshold rejected as type mismatch
+wrong_star rejected as type mismatch
+overlapping_pairs rejected as type mismatch
+missing_pendant rejected as type mismatch
+induced_only rejected as type mismatch
+reused_vertex rejected as type mismatch
+lost_diagonal rejected as type mismatch

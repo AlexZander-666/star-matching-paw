@@ -1,0 +1,83 @@
+{
+  "arch": "aarch64",
+  "audit_sha256": "2cb749ca3297e473446f5fb0b3a200e358a8849be8f1f766ac10f90054391675",
+  "build_log_sha256": "932d78b3832b85ad0a272ab6cfc76c743168703baad5e07e10169ac087aa629b",
+  "claims": [
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "canonical_declaration": "StarMatchingPaw",
+      "claim_id": "star-matching-paw",
+      "lean_file": "src/Proof37/Contract.lean",
+      "natural_statement": "For all integers t >= 4 and m >= 3, the least positive N such that every red, green and blue edge colouring of K_N contains a red star with t leaves, m disjoint green edges, or a blue triangle with an edge to a fourth vertex, as ordinary subgraphs, is max(2m+t,2t+m).",
+      "proof_declaration": "Proof37.statement",
+      "statement_hash": "c82991c730960179fd523eeea22897f890ff78e46c3027637ac5fdc4c9cd9e99"
+    }
+  ],
+  "clean_build": true,
+  "dependency_commits": {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "exit_code": 0,
+  "external_computational_certificate": {
+    "depends_on_external_certificate": false,
+    "status": "PASS"
+  },
+  "host": "spark-8f40",
+  "kernel_log": "verification/kernel.log",
+  "kernel_log_sha256": "0af1d4ed066aac2ba96a4058f20f890e744ddc995f039433d48407b7d8d66bdc",
+  "local_replay_modules": [
+    "Proof37",
+    "Proof37.Padding",
+    "Proof37.Definitions",
+    "Proof37.Obstructions",
+    "Proof37.Components",
+    "Proof37.Lower",
+    "Proof37.Contract",
+    "Proof37.Original",
+    "Proof37.Calibration",
+    "Proof37.Exact",
+    "Proof37.Blue",
+    "Proof37.Pairs",
+    "Proof37.Berge",
+    "Target",
+    "Audit"
+  ],
+  "project_module_count": 15,
+  "project_source_sha256": {
+    "src/Audit.lean": "24e693ab5b250e995a2509a25711414b406a752deb8c4e09239771714571f248",
+    "src/Proof37.lean": "a58d60517a965cd5112d39a85449c875ff0262f7f675e07eddb57fa5be8c269d",
+    "src/Proof37/Berge.lean": "3832162387be5b5f0d69cae425d13e5771e9defb9e2940186abff4f7bbfa8bc1",
+    "src/Proof37/Blue.lean": "9a22eff480dd7f462ae6397473f59e21b270da5e8aa3879bca7708a880f00bc7",
+    "src/Proof37/Calibration.lean": "606c700607f3815f880048bcb17ead96f64ae7b2ca68678e4ff4cea62ffe9654",
+    "src/Proof37/Components.lean": "1e33392e009546de24a7d5d78d490695fe95fe35242c9da50d59183019ed5465",
+    "src/Proof37/Contract.lean": "3dd2e30a0b33170ee298f86e16059044a95db661fdafe9aada29c06762510ca8",
+    "src/Proof37/Definitions.lean": "ae1bb5b90fdecdb3e8c020688bfea3ac7b3bbf09492a23bbfd21310e72083701",
+    "src/Proof37/Exact.lean": "5b9808900608ea0e80af8408cf0ec50ae149b275a719170d048cf5cd5bf9edbe",
+    "src/Proof37/Lower.lean": "efb8478db0596803a7be27f4112d25574088391544fdfba0d3b2da8c60b7893c",
+    "src/Proof37/Obstructions.lean": "73234919f06479dbe5104361bfc8559a46a9e30b87c9cb994650f4a5b2ccfe1c",
+    "src/Proof37/Original.lean": "e46c42046a964373a132fc337a9035369bb4606b7955b8b2a344572d2b3de467",
+    "src/Proof37/Padding.lean": "194d6ce120f3e872e943bd3d36da24a3a8a9a99c68c371ac1ec28c0b089b6b52",
+    "src/Proof37/Pairs.lean": "e8a7c1fa2e4bc49a19fead9053abf218eb78a709586a536cb3b85fae879c0f02",
+    "src/Target.lean": "db0b770ae945c32a225d09bb7048bc7bc45d1e35f340e26393396e02641c8032",
+    "src/lake-manifest.json": "a3556caad4f032ffa22359c1c77641140a96f5d393a951aaeee3c210fac8a624",
+    "src/lakefile.toml": "3ddd20a30d566e438e23151168ef110615dcc33804b9a392af26970bac68b739",
+    "src/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "schema": "spark-local-lean-v1",
+  "scope": "Cold local project with precompiled pinned dependencies. Paths in command echoes made relative. Target replayed separately with --fresh.",
+  "source_commit": "d72c334f3b5a4b2c83bec5a984ab551900d4a5af",
+  "source_repo": "AlexZander-666/star-matching-paw",
+  "target_sha256": "3d8622d745b292ce92c6556133578eda6ade28cdf1c827fb105deb6c454f6d03"
+}

@@ -1,0 +1,67 @@
++ lean --version
+lean-version.log exit 0 seconds 0.032
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f tracked files clean
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 tracked files clean
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 tracked files clean
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e tracked files clean
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d tracked files clean
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118 tracked files clean
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 tracked files clean
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb tracked files clean
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 tracked files clean
+Tutte.lean c0d020a8c39bb6d08040123e19dc495f62f85c26ad9aba2b3c9a24335eba1d8c
+Tutte.olean a7d8e57136a243a7f8a6fc5b1a4e2010a5125470b4b5d4f9aa869c8fb662c11b
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Definitions
+build-Proof37.Definitions.log exit 0 seconds 1.166
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Padding
+build-Proof37.Padding.log exit 0 seconds 1.467
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Pairs
+build-Proof37.Pairs.log exit 0 seconds 1.535
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Berge
+build-Proof37.Berge.log exit 0 seconds 1.367
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Components
+build-Proof37.Components.log exit 0 seconds 1.417
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Blue
+build-Proof37.Blue.log exit 0 seconds 1.615
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Obstructions
+build-Proof37.Obstructions.log exit 0 seconds 1.200
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Lower
+build-Proof37.Lower.log exit 0 seconds 1.701
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Exact
+build-Proof37.Exact.log exit 0 seconds 0.966
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Original
+build-Proof37.Original.log exit 0 seconds 1.417
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Contract
+build-Proof37.Contract.log exit 0 seconds 1.066
++ lake --packages=overrides.json --no-cache --wfail build +Proof37.Calibration
+build-Proof37.Calibration.log exit 0 seconds 2.150
++ lake --packages=overrides.json --no-cache --wfail build +Proof37
+build-Proof37.log exit 0 seconds 0.866
++ lake --packages=overrides.json --no-cache --wfail build
+build-complete.log exit 0 seconds 0.165
++ lake --packages=overrides.json --no-cache --wfail env lean -j1 -DwarningAsError=true Audit.lean
+audit.log exit 0 seconds 1.167
+audit mutation rejected: forbidden on continuation
+audit mutation rejected: missing closing bracket
+audit mutation rejected: altered main type
+audit mutation rejected: altered auxiliary type
+audit mutation rejected: missing type
+audit mutation rejected: duplicate
+audit mutation rejected: truncated
+audit mutation rejected: dropped axiom
+exact types and dependencies checked: 137
+used baseline: ['Classical.choice', 'Quot.sound', 'propext']
++ lake --packages=overrides.json --no-cache --wfail env leanchecker --verbose Proof37
+replay.log exit 0 seconds 10.534
+exact module list replayed: 13
++ lake --packages=overrides.json --no-cache --wfail env /usr/bin/python3 -IB ./io/mutations.py . variants
+mutations.log exit 0 seconds 6.927
++ /usr/bin/python3 -IB ./io/controls.py
+controls.log exit 0 seconds 0.315
+PASS: cold project build, public entry import, declared types, allowed axioms, kernel replay, controls.
+replaying Target
+replaying Audit
+StarMatchingPaw : Prop
+'StarMatchingPaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proof37.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
